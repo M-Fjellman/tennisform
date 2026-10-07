@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tennisform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F1F3F0; --surface:#FFFFFF; --ink:#13233F; --muted:#526077; --line:#D6DCE2;
+  --court:#1F4E8C; --ball:#D6E636; --grass:#2E6B45;
+  --board:#13233F; --body:#E3E7EC; --body-line:#B9C2CD; --muscle:#D8433A;
+  --tint-ball:#F3F8C9; --tint-court:#E3ECF7; --tint-grass:#E2F0E6;
+  --fig:#FFFFFF; --band:#E8762B; --arrow:#1F4E8C;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1626; --surface:#16213A; --ink:#E8EDF5; --muted:#9DAAC0; --line:#2A3858;
+    --court:#2C61AA; --ball:#D6E636; --grass:#3C8C58;
+    --board:#1F2F52; --body:#2A3858; --body-line:#3E4F73; --muscle:#EF5A50;
+    --tint-ball:#2C321A; --tint-court:#1B2C4A; --tint-grass:#1A3326;
+    --fig:#2A3858; --band:#F08A3E; --arrow:#8FB4E8;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1626; --surface:#16213A; --ink:#E8EDF5; --muted:#9DAAC0; --line:#2A3858;
+  --court:#2C61AA; --ball:#D6E636; --grass:#3C8C58;
+  --board:#1F2F52; --body:#2A3858; --body-line:#3E4F73; --muscle:#EF5A50;
+  --tint-ball:#2C321A; --tint-court:#1B2C4A; --tint-grass:#1A3326;
+    --fig:#2A3858; --band:#F08A3E; --arrow:#8FB4E8;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:1.0625rem;line-height:1.55}
+img,svg{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ball);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:"Barlow Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+.wrap{max-width:40rem;margin:0 auto;padding:0 1.25rem}
+
+/* ---------- Forside ---------- */
+.hero{position:relative;overflow:hidden;background:var(--court);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.25rem;align-items:center;padding-top:1.75rem;padding-bottom:1.75rem}
+.hero svg.lines{display:block;height:clamp(10rem,44vw,13rem);width:auto;aspect-ratio:117.7/245.7}
+.hero h1{font-size:clamp(2.7rem,13.5vw,4.75rem);letter-spacing:.005em}
+.hero p{margin:.55rem 0 0;max-width:19rem;font-size:1.0625rem;opacity:.92}
+
+.areas{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;gap:.75rem}
+.area{display:grid;grid-template-columns:.6rem 1fr auto;align-items:stretch;text-decoration:none;
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-height:6rem}
+.area .strip{background:var(--c)}
+.area .txt{padding:1rem 1rem 1rem 1.1rem}
+.area h2{font-size:1.75rem;font-weight:600}
+.area p{margin:.25rem 0 0;color:var(--muted);font-size:.975rem}
+.area .chev{align-self:center;padding-right:1rem;color:var(--muted)}
+.area:active{background:var(--bg)}
+
+.note{margin:1.5rem 0 0;padding:1.1rem 1.15rem;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
+.note h2{font-size:1.35rem;font-weight:600}
+.note p{margin:.4rem 0 0;font-size:.975rem;color:var(--muted)}
+.note p strong{color:var(--ink)}
+
+footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.9rem}
+
+/* ---------- Toppstripe ---------- */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;min-height:3.25rem}
+.back{display:inline-flex;align-items:center;gap:.3rem;text-decoration:none;font-weight:700;padding:.5rem .25rem .5rem 0}
+.count{color:var(--muted);font-size:.95rem}
+
+/* ---------- Seksjonsside ---------- */
+.shead{background:var(--c);color:var(--on)}
+.shead .wrap{padding-top:1.75rem;padding-bottom:1.6rem}
+.shead h1{font-size:clamp(2.6rem,12vw,3.6rem)}
+.shead p{margin:.5rem 0 0;max-width:30rem}
+.shead .meta{margin-top:.9rem;display:flex;flex-wrap:wrap;gap:.4rem}
+.pill{display:inline-block;padding:.2rem .65rem;border-radius:999px;font-size:.9rem;border:1.5px solid currentColor}
+
+.info{margin:1.25rem 0 0;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.info summary{cursor:pointer;padding:.85rem 1.1rem;font-weight:700;list-style-position:inside}
+.info dl{margin:0;padding:0 1.1rem .9rem}
+.info dt{font-weight:700;margin-top:.7rem}
+.info dd{margin:.15rem 0 0;color:var(--muted)}
+.group{font-size:1.5rem;font-weight:600;margin:1.75rem 0 .6rem}
+.xlist{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:.6rem}
+.group + .xlist{margin-top:0}
+.xrow{display:grid;grid-template-columns:4.25rem 1fr auto;gap:.9rem;align-items:center;text-decoration:none;
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.6rem .75rem .6rem .6rem}
+.xrow .thumb{background:var(--bg);border-radius:6px;height:4.25rem;display:flex;align-items:center;justify-content:center;padding:.2rem}
+.xrow .thumb svg{height:100%;width:auto}
+.xrow h3{font-family:inherit;font-size:1.05rem;font-weight:700;line-height:1.3}
+.xrow p{margin:.15rem 0 0;color:var(--muted);font-size:.925rem}
+.xrow .flag{display:inline-flex;align-items:center;gap:.25rem;margin-top:.3rem;font-size:.85rem;color:var(--ink);
+  background:var(--tint);padding:.05rem .5rem;border-radius:4px}
+.xrow .chev{color:var(--muted)}
+.num{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.1rem;color:var(--muted);margin-right:.35rem}
+
+/* ---------- Øvelsesside ---------- */
+.xhead{padding-top:1.5rem}
+.xhead .rule{width:3rem;height:.35rem;background:var(--c);border-radius:2px;margin-bottom:.9rem}
+.xhead h1{font-size:clamp(2.3rem,11vw,3.2rem)}
+.xhead .equip{margin:.4rem 0 0;color:var(--muted)}
+.xhead .why{margin:.8rem 0 0;font-size:1.075rem}
+
+.panel{margin-top:1.25rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem}
+.frames{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.frame{aspect-ratio:3/4;border:2px dashed var(--body-line);border-radius:8px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:.5rem;color:var(--muted);text-align:center;padding:.5rem;font-size:.9rem}
+.frame svg{width:42%;opacity:.55}
+.frame b{color:var(--ink)}
+.frame.ill{margin:0;border:0;background:var(--bg);padding:.4rem .4rem .5rem;justify-content:space-between;gap:.2rem}
+.frame.ill svg{width:100%;height:auto;opacity:1;flex:1}
+.frame.ill figcaption{font-weight:700;color:var(--ink);font-size:.9rem}
+
+.mapwrap{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:center;margin-top:.9rem;padding-top:.9rem;border-top:1px solid var(--line)}
+.maps{display:flex;gap:.4rem}
+.maps figure{margin:0;text-align:center;font-size:.8rem;color:var(--muted)}
+.maps svg{height:9.5rem;width:auto;display:block}
+.legend h2{font-family:inherit;font-size:1rem;font-weight:700;display:flex;align-items:center;gap:.45rem}
+.legend h2::before{content:"";width:.85rem;height:.85rem;border-radius:3px;background:var(--muscle)}
+.legend ul{margin:.35rem 0 0;padding:0;list-style:none;color:var(--muted);font-size:.95rem}
+
+.board{margin-top:1.25rem;background:var(--board);color:#fff;border-radius:10px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;overflow:hidden}
+.board div{padding:.65rem .5rem .7rem;text-align:center;border-left:1px solid rgba(255,255,255,.14)}
+.board div:first-child{border-left:0}
+.board span{display:block;font-size:.8rem;opacity:.75}
+.board strong{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.65rem;line-height:1.1;color:var(--ball)}
+
+.block{margin-top:1.75rem}
+.block h2{font-size:1.55rem;font-weight:600;margin-bottom:.55rem}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2rem 1fr;gap:.5rem;padding:.55rem 0;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:0}
+.steps li::before{content:counter(s);font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.35rem;line-height:1.2;color:var(--muted)}
+.ticks,.cross{margin:0;padding:0;list-style:none}
+.ticks li,.cross li{display:grid;grid-template-columns:1.6rem 1fr;gap:.4rem;padding:.3rem 0}
+.ticks li svg{color:var(--grass);margin-top:.2rem}
+.cross li svg{color:var(--muscle);margin-top:.2rem}
+
+.adapt{margin-top:1.75rem;background:var(--tint);border-radius:10px;padding:1rem 1.1rem;border-left:.35rem solid var(--c)}
+.adapt h2{font-size:1.35rem;font-weight:600;display:flex;align-items:center;gap:.45rem}
+.adapt p{margin:.4rem 0 0}
+
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:2.25rem 0 0}
+.pager a,.pager span{display:flex;flex-direction:column;gap:.1rem;padding:.8rem .95rem;border-radius:10px;
+  border:1px solid var(--line);background:var(--surface);text-decoration:none;min-height:4.25rem}
+.pager .next{text-align:right;align-items:flex-end}
+.pager small{color:var(--muted);font-size:.85rem}
+.pager b{font-size:.98rem;line-height:1.25}
+.pager span{visibility:hidden}
+
+@media (min-width:44rem){
+  .areas{grid-template-columns:1fr}
+  .maps svg{height:11rem}
+}
+@media (prefers-reduced-motion:no-preference){
+  .hero .lines g path{stroke-dasharray:700;stroke-dashoffset:700;animation:draw 1.4s ease-out .1s forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+}
+</style>
+</head>
+<body>
+<main id="app"></main>
+
+<script>
+/* ======================================================
+   INNHOLD (plassholder – erstattes seksjon for seksjon)
+   ====================================================== */
+const SKULDER = 'skulder', HOFTE = 'hofte';
+
+const SECTIONS = [
+  {
+    id:'oppvarming', title:'Oppvarming', when:'Før kamp', time:'ca. 20 min',
+    color:'var(--ball)', on:'#13233F', tint:'var(--tint-ball)', mode:'Aktiverer', ordered:true,
+    intro:'Gjøres før du går på banen. Følg rekkefølgen: fra rolig puls, via bevegelighet og aktivering, til raske og eksplosive bevegelser. Må du vente etterpå, hold deg varm med jakke.',
+    gear:['Lett strikk','Racket','Vegg','5–10 m plass'],
+    exercises:[
+      {ill:'jogg', name:'Lett jogg', equip:'Kroppsvekt', min:3,
+        why:'Øker pulsen og blodgjennomstrømningen. Muskler og ledd blir varme og smidige, og tåler mer.',
+        dose:[['Tid','3 min'],['Tempo','Rolig']],
+        front:['quads','shin'], back:['calves','glutes','hamstrings'],
+        steps:['Jogg rolig, for eksempel rundt hallen eller frem og tilbake på en strekning på 10–20 meter.','Hold et tempo der du kan prate.','Øk tempoet litt det siste minuttet.'],
+        feel:['Du er varm og litt andpusten.','Du kan fortsatt snakke i hele setninger.'],
+        avoid:['Å starte med høy fart. Kalde legger og baklår tåler det dårlig.']},
+      {ill:'fotarbeid', name:'Fotarbeid i alle retninger', equip:'Kroppsvekt', min:2,
+        why:'Tennis går sjelden rett frem. Sidesteg og kryssteg varmer opp musklene på innsiden og utsiden av hofta, som du bruker når du flytter deg langs baselinjen.',
+        dose:[['Tid','2 min'],['Strekning','4–5 m'],['Tempo','Middels']],
+        front:['quads','adductors','shin'], back:['calves','glutes'],
+        steps:['Finn en strekning på 4–5 meter.','Sidesteg frem og tilbake 2 ganger.','Kryssteg frem og tilbake 2 ganger. Bakre fot går annenhver gang foran og bak den andre.','Baklengs løp frem og tilbake 2 ganger.'],
+        feel:['Du står på forfoten, ikke på hælene.','Overkroppen er rolig og vendt fremover.'],
+        avoid:['At føttene slår borti hverandre i sidesteg.','Å se ned i bakken.']},
+      {ill:'armsirkler', name:'Armsirkler', equip:'Kroppsvekt', min:1,
+        why:'Gjør skulderleddet klart for bevegelse uten belastning. Leddet blir smurt med leddvæske, litt som å varme opp motoren før du kjører.',
+        dose:[['Sett','2'],['Reps','10'],['Retning','Fram og bak']],
+        front:['deltFront'], back:['rearDelt','traps'],
+        steps:['Stå med armene rett ut til siden.','Lag små sirkler fremover 10 ganger.','Lag små sirkler bakover 10 ganger.','I andre sett gjør du sirklene gradvis større.'],
+        feel:['Det blir varmt rundt skuldrene.','Bevegelsen er myk, uten stikk eller klikk.'],
+        avoid:['Å trekke skuldrene opp mot ørene.','Store og raske sirkler i starten.'],
+        adapt:{kind:SKULDER,text:'Hold høyre arm under skulderhøyde. Gjør sirklene større bare så lenge det er smertefritt.'}},
+      {name:'Utadrotasjon med strikk', equip:'Lett strikk', min:2,
+        why:'Aktiverer rotatorcuffen. Det er fire små muskler som holder overarmen på plass i skulderleddet. En godt aktivert rotatorcuff gir en mer stabil skulder i serve og smash.',
+        dose:[['Sett','2'],['Reps','15'],['Strikk','Lett'],['Tempo','Rolig']],
+        front:[], back:['rotator','rearDelt'],
+        steps:['Hold strikken med håndflatene opp, cirka en skulderbredde mellom hendene.','Ha albuene inntil siden, bøyd 90 grader. Et sammenrullet håndkle mellom albue og kropp hjelper.','Roter underarmene utover så langt du kommer uten at albuene slipper kroppen.','Hold ett sekund, og gå rolig tilbake på 2–3 sekunder.'],
+        feel:['Du kjenner arbeidet bak på skulderen.','Skulderbladene glir litt sammen mot slutten.','De siste repetisjonene brenner litt, men gjør ikke vondt.'],
+        avoid:['At albuene glir ut fra kroppen.','Å svaie i korsryggen for å få hendene lenger ut.','For hard strikk. Dette er aktivering, ikke styrketrening.'],
+        adapt:{kind:SKULDER,text:'En nøkkeløvelse for deg. Det skal kjennes bak i skulderen, ikke stikke foran. Stikker det, gjør bevegelsen mindre.'},
+        ill:'utadrotasjon'},
+      {ill:'pullapart', name:'Strikkdrag fra hverandre', equip:'Lett strikk', min:1.5,
+        why:'Aktiverer musklene mellom skulderbladene. De holder skulderbladet i riktig stilling, så skulderen får plass til å bevege seg.',
+        dose:[['Sett','2'],['Reps','15'],['Strikk','Lett']],
+        front:[], back:['rotator','traps','rearDelt'],
+        steps:['Hold strikken foran deg i brysthøyde med strake armer og skulderbreddes grep.','Før skuldrene ned og litt bakover.','Dra hendene ut til siden til strikken nesten treffer brystet.','Slipp rolig tilbake.'],
+        feel:['Det kjennes mellom skulderbladene.','Nakken er avslappet.'],
+        avoid:['Å trekke skuldrene opp mot ørene.','Å svaie i korsryggen.'],
+        adapt:{kind:SKULDER,text:'Hold armene i brysthøyde eller litt lavere, aldri over.'}},
+      {ill:'skulderblad', name:'Skulderbladpush mot vegg', equip:'Vegg', min:1,
+        why:'Aktiverer sagtannmuskelen på siden av brystkassen. Den fører skulderbladet rundt brystkassen når du løfter armen, for eksempel i serven. Svak sagtannmuskel er vanlig ved skuldersmerter.',
+        dose:[['Sett','2'],['Reps','12']],
+        front:['serratus'], back:['traps'],
+        steps:['Stå en armlengde fra en vegg med håndflatene mot den i brysthøyde.','Hold armene strake hele tiden.','La brystet synke litt mot veggen, så skulderbladene går mot hverandre.','Skyv veggen fra deg, så skulderbladene glir fra hverandre og øvre rygg blir litt rund.'],
+        feel:['Bevegelsen er liten, bare noen centimeter.','Du kjenner det på siden av brystkassen, under armhulen.'],
+        avoid:['Å bøye albuene. Da blir det en vanlig armheving.','At hodet faller fremover.'],
+        adapt:{kind:SKULDER,text:'Skånsom aktivering uten at armen er over hodet. Står du lenger fra veggen, blir det tyngre.'}},
+      {ill:'hofteopner', name:'Hofteåpner stående', equip:'Vegg eller stolpe', min:1.5,
+        why:'Gjør hofteleddet bevegelig i rotasjon. Det trenger du i lave stillinger og raske retningsendringer.',
+        dose:[['Sett','1'],['Reps','8'],['Retning','Begge'],['Side','Begge']],
+        front:['hipFlexor','adductors'], back:['glutes'],
+        steps:['Stå på ett bein og hold deg i en vegg eller stolpe.','Løft kneet foran deg til hoftehøyde.','Før kneet ut til siden i en stor sirkel, og sett foten ned.','Gjør 8 ganger, så 8 ganger motsatt vei. Bytt bein.'],
+        feel:['Hofta føles friere etter noen repetisjoner.','Bekkenet holder seg rolig.'],
+        avoid:['Å vippe overkroppen for å få kneet høyere.','Å stresse bevegelsen.'],
+        adapt:{kind:HOFTE,text:'Støtt deg, så du kan konsentrere deg om hofta. Start med små sirkler og gjør dem større.'}},
+      {ill:'utfallrot', name:'Utfall med rotasjon', equip:'Kroppsvekt', min:2,
+        why:'Varmer opp lår og sete, strekker forsiden av hofta og forbereder rotasjonen i overkroppen som du bruker i hvert slag.',
+        dose:[['Sett','1'],['Reps','6'],['Side','Begge']],
+        front:['quads','obliques','hipFlexor'], back:['glutes'],
+        steps:['Ta et langt steg frem og senk bakre kne mot bakken.','Vri overkroppen mot siden med fremre bein.','Vri tilbake, og skyv fra med fremre fot til du står.','Bytt bein.'],
+        feel:['Det strekker foran på hofta på bakre bein.','Fremre kne er rett over foten.'],
+        avoid:['At fremre kne faller innover.','Å slå bakre kne i bakken.'],
+        adapt:{kind:HOFTE,text:'Ta kortere steg de første repetisjonene, og øk lengden når hofta er varm.'}},
+      {name:'Sidelengs utfall', equip:'Kroppsvekt', min:1.5,
+        why:'Forbereder innsiden av lårene og hofta på vide sidesteg, og på å strekke deg etter en ball langt ute.',
+        dose:[['Sett','1'],['Reps','6'],['Side','Begge']],
+        front:['adductors','quads'], back:['glutes'],
+        steps:['Stå med beina cirka dobbel skulderbredde fra hverandre, tærne litt utover.','Bøy det ene kneet og sett deg ned mot den siden. Det andre beinet er strakt.','Ha vekten på hele foten og brystet oppe.','Skyv deg tilbake til midten og bytt side.'],
+        feel:['Det strekker på innsiden av det strake beinet.','Du kjenner arbeid i setet på siden du bøyer.'],
+        avoid:['At hælen letter på det bøyde beinet.','At kneet faller innover.'],
+        adapt:{kind:HOFTE,text:'Gå bare så dypt som hofta tillater. Dybden kommer gjerne etter noen repetisjoner.'},
+        ill:'sideutfall'},
+      {ill:'skygge', name:'Skyggeslag', equip:'Racket', min:2,
+        why:'Kobler sammen bein, hofte og overkropp i slagbevegelsene. Kroppen blir minnet på koordinasjonen før første ball.',
+        dose:[['Tid','2 min'],['Fart','Øk gradvis']],
+        front:['obliques','deltFront','forearm','quads'], back:['rearDelt','glutes'],
+        steps:['Sjekk at du har god plass rundt deg.','Slå 10 forehand og 10 backhand uten ball, med split step og fotarbeid.','Start i halv fart og øk mot nesten full fart.','Ta noen volleybevegelser, og avslutt med 5 rolige servebevegelser.'],
+        feel:['Slaget starter i beina og hofta, ikke i armen.','Du er avslappet i grepet.'],
+        avoid:['Full fart på servebevegelsen før skulderen er varm.','Å stå stille. Bruk beina.'],
+        adapt:{kind:SKULDER,text:'Ta servebevegelsen i halv fart og bare noen få ganger. Kjenner du ubehag, hopp over serven her.'}},
+      {ill:'splitstep', name:'Split step og første steg', equip:'Kroppsvekt', min:2,
+        why:'Split step er det lille hoppet du gjør idet motstanderen treffer ballen. Det gjør deg klar til å starte raskt i alle retninger.',
+        dose:[['Sett','3'],['Reps','5'],['Pause','20 s']],
+        front:['quads','shin'], back:['calves','glutes'],
+        steps:['Stå i klarstilling, litt bøyd i knærne.','Gjør et lite hopp og land på forføttene med litt bredere beinstilling.','Ta straks et eksplosivt første steg til en side, og gå tilbake.','Veksle mellom høyre, venstre og fremover.'],
+        feel:['Du lander mykt og fjærende.','Første steg kommer med en gang du lander.'],
+        avoid:['Å lande på hælene.','For høyt hopp. Det skal være lavt og raskt.']},
+      {ill:'spurt', name:'Korte spurter', equip:'Kroppsvekt', min:2,
+        why:'Hever farten til kampnivå. Etter dette er musklene klare for eksplosive starter og stopp.',
+        dose:[['Sett','4'],['Lengde','5–10 m'],['Pause','30 s']],
+        front:['quads','hipFlexor'], back:['calves','glutes','hamstrings'],
+        steps:['Start fra split step.','Spurt 5–10 meter.','Brems kontrollert over flere steg, i lav stilling.','Gå rolig tilbake. Øk farten fra spurt til spurt.'],
+        feel:['De to siste spurtene er i nesten full fart.','Du er klar og pigg, ikke sliten.'],
+        avoid:['Full fart på første spurt.','Brå oppbremsing på ett bein.'],
+        adapt:{kind:HOFTE,text:'Bremsingen belaster hoftene mest. Brems over flere steg og hold kroppen lav.'}}
+    ]
+  },
+  {
+    id:'styrke', title:'Styrke og forebygging', when:'2 ganger i uka', time:'ca. 45 min',
+    color:'var(--court)', on:'#FFFFFF', tint:'var(--tint-court)', mode:'Trener', ordered:true,
+    intro:'To økter i klubbens trimrom. Bytt mellom økt A og økt B, for eksempel A på mandag og B på torsdag. Ikke dagen før kamp.',
+    gear:['Kabelapparat','Manualer','Kettlebell','Benk','Strikk'],
+    info:[
+      ['Før økta','5 minutter på romaskin eller sykkel. Gjør så armsirkler, utadrotasjon med strikk og strikkdrag fra oppvarmingen. Totalt ca. 8 minutter.'],
+      ['Slik velger du vekt','De to siste repetisjonene skal være tunge, men teknikken skal holde. Du skal kunne klart 1–2 til. Vektene som står er et utgangspunkt. Vekten i kabelapparater varierer mellom maskiner.'],
+      ['Når du øker','Klarer du alle sett med god teknikk, og har du mer enn 2 repetisjoner igjen i siste sett, øker du vekten litt neste gang.'],
+      ['Smerte','En vanlig tommelfingerregel: litt ubehag i skulder eller hofte, opptil 3 på en skala fra 0 til 10, er greit hvis det har gitt seg til neste morgen. Blir det verre, senk vekten eller hopp over øvelsen.'],
+      ['Bevisst utelatt','Ingen øvelser med armene over hodet, og ingen henging, pull ups eller nedtrekk. Det tar hensyn til skulderen din.']
+    ],
+    exercises:[
+      {group:'Økt A', ill:'goblet', name:'Goblet squat', equip:'Kettlebell',
+        why:'Styrker lår og sete, som gir kraft i fraspark og bremser. Kettlebellen foran brystet hjelper deg å holde ryggen rett.',
+        dose:[['Sett','3'],['Reps','10'],['Vekt','16 kg'],['Pause','90 s']],
+        front:['quads','adductors'], back:['glutes'],
+        steps:['Hold kettlebellen i hornene, inntil brystet.','Stå litt bredere enn skulderbredde med tærne litt utover.','Sett deg ned mellom hælene, med brystet oppe.','Press opp gjennom hele foten til du står.'],
+        feel:['Knærne peker samme vei som tærne.','Det kjennes i lår og sete.','Hælene blir i gulvet.'],
+        avoid:['At knærne faller innover.','At korsryggen runder seg i bunnen.'],
+        adapt:{kind:HOFTE,text:'Gå bare så dypt som hofta tillater uten klemming i lysken. Litt bredere beinstilling hjelper ofte.'}},
+      {group:'Økt A', ill:'rdl', name:'Rumensk markløft', equip:'2 manualer',
+        why:'Styrker baklår, sete og rygg. Sterke baklår beskytter mot strekkskader når du sprinter og bremser.',
+        dose:[['Sett','3'],['Reps','10'],['Vekt','2 × 12–16 kg'],['Pause','90 s']],
+        front:[], back:['hamstrings','glutes','lowBack'],
+        steps:['Stå med en manual i hver hånd foran lårene.','Bøy litt i knærne, og hold dem slik.','Skyv hofta bakover mens overkroppen vippes frem. Manualene følger tett langs beina.','Stopp når du kjenner strekk i baklåret, og skyv hofta frem igjen.'],
+        feel:['Det strekker i baklåret på vei ned.','Ryggen er rett hele veien.'],
+        avoid:['Å runde ryggen for å komme lenger ned.','Å bøye knærne mer og mer, så det blir en knebøy.']},
+      {group:'Økt A', ill:'roing', name:'Sittende roing i kabel', equip:'Roingapparat',
+        why:'Styrker musklene mellom skulderbladene og bak på skulderen. De balanserer brystmusklene og gir skulderen en bedre stilling.',
+        dose:[['Sett','3'],['Reps','12'],['Vekt','30–40 kg'],['Pause','60 s']],
+        front:['biceps'], back:['lats','traps','rearDelt'],
+        steps:['Sitt med føttene mot fotplaten og lett bøyde knær.','Hold håndtaket med strake armer og rett rygg.','Før skuldrene bak, og dra håndtaket mot magen.','Slipp rolig tilbake til strake armer.'],
+        feel:['Skulderbladene klemmes sammen på slutten.','Overkroppen står stille.'],
+        avoid:['Å lene seg langt bakover for å dra.','Å trekke skuldrene opp mot ørene.'],
+        adapt:{kind:SKULDER,text:'Bruk det lave håndtaket, ikke nedtrekksstanga over hodet.'}},
+      {group:'Økt A', ill:'armhev', name:'Armhevinger mot stang', equip:'Stang i stativet',
+        why:'Styrker bryst, skulder og armer, og den samme sagtannmuskelen som i oppvarmingen. Skrå kropp gir mindre belastning enn vanlige armhevinger.',
+        dose:[['Sett','3'],['Reps','10'],['Vekt','Kroppsvekt'],['Pause','60 s']],
+        front:['chest','deltFront','serratus'], back:['triceps'],
+        steps:['Legg stanga i stativet i cirka hoftehøyde.','Ta tak litt bredere enn skuldrene, og gå bakover til kroppen er rett og skrå.','Senk brystet mot stanga.','Press opp til strake armer, og skyv litt ekstra på slutten.'],
+        feel:['Kroppen er stiv som en planke.','Albuene peker skrått bakover.'],
+        avoid:['At hofta henger.','Albuene rett ut til siden.'],
+        adapt:{kind:SKULDER,text:'Høyere stang gjør det lettere. Senk deg bare så langt som skulderen er komfortabel.'}},
+      {group:'Økt A', ill:'utrotkabel', name:'Utadrotasjon i kabel', equip:'Kabelapparat',
+        why:'Den viktigste skulderøvelsen i programmet. Den styrker rotatorcuffen, som holder skulderen stabil i serven.',
+        dose:[['Sett','3'],['Reps','12'],['Vekt','2,5–5 kg'],['Pause','45 s']],
+        front:[], back:['rotator','rearDelt'],
+        steps:['Sett håndtaket i albuehøyde, og stå med siden til apparatet.','Ta tak med armen som er lengst unna. Albuen er inntil siden, bøyd 90 grader.','Roter underarmen utover, bort fra apparatet.','Gå rolig tilbake på 2–3 sekunder. Bytt arm.'],
+        feel:['Det kjennes bak på skulderen.','Albuen ligger inntil kroppen hele tiden.'],
+        avoid:['For tung vekt.','Å vri kroppen for å hjelpe til.'],
+        adapt:{kind:SKULDER,text:'Start med venstre arm, så du kjenner hvordan det skal føles. Høyre arm skal kjenne arbeid, ikke stikk foran i skulderen.'}},
+      {group:'Økt A', ill:'sidegange', name:'Sidegange med strikk', equip:'Strikk rundt knærne',
+        why:'Styrker setemusklene på siden av hofta. De holder hofte og kne stabile når du flytter deg sideveis.',
+        dose:[['Sett','3'],['Reps','12 steg'],['Strikk','Middels'],['Pause','45 s']],
+        front:[], back:['glutes'],
+        steps:['Sett strikken rett over knærne.','Bøy litt i hofter og knær.','Gå 12 korte steg sidelengs, så 12 tilbake.','Hold strikken stram hele tiden.'],
+        feel:['Det brenner på utsiden av setet.'],
+        avoid:['At knærne faller innover.','Å vippe overkroppen fra side til side.'],
+        adapt:{kind:HOFTE,text:'Sterkere setemuskler avlaster hoftene. Er hofta øm, ta kortere steg.'}},
+      {group:'Økt A', ill:'pallof', name:'Pallof press', equip:'Kabelapparat',
+        why:'Trener magen i å stå imot rotasjon. Det gir en stabil overkropp når du slår, og beskytter korsryggen.',
+        dose:[['Sett','3'],['Reps','10'],['Vekt','5–10 kg'],['Pause','45 s']],
+        front:['abs','obliques'], back:[],
+        steps:['Sett håndtaket i brysthøyde, og stå med siden til apparatet.','Hold håndtaket mot brystet med begge hender.','Press rett frem, og hold to sekunder.','Før hendene tilbake. Gjør alle på én side, så bytt.'],
+        feel:['Magen jobber for å holde deg rett.','Hendene går i en rett linje frem.'],
+        avoid:['At kroppen vrir seg mot apparatet.','Å holde pusten.']},
+
+      {group:'Økt B', ill:'bulgarsk', name:'Bulgarsk splittknebøy', equip:'2 manualer og benk',
+        why:'Styrker ett bein om gangen, slik du belaster beina i tennis. Den avslører og jevner ut forskjeller mellom høyre og venstre.',
+        dose:[['Sett','3'],['Reps','8'],['Vekt','2 × 6–10 kg'],['Pause','90 s']],
+        front:['quads','hipFlexor'], back:['glutes'],
+        steps:['Stå et langt steg foran benken, og legg bakre fot på benken.','Hold en manual i hver hånd.','Senk deg rett ned til fremre lår er nesten vannrett.','Press opp gjennom fremre fot. Gjør alle på ett bein, så bytt.'],
+        feel:['Det meste av vekten er på fremre bein.','Det strekker foran på hofta på bakre bein.'],
+        avoid:['At fremre kne faller innover.','For kort steg, så hælen letter.'],
+        adapt:{kind:HOFTE,text:'Er strekket i bakre hofte for mye, legg foten på en lavere stepkasse i stedet for benken.'}},
+      {group:'Økt B', ill:'hoftehev', name:'Hoftehev', equip:'Benk og manual',
+        why:'Den mest effektive øvelsen for setemusklene. Sterke setemuskler gir kraft i fraspark og avlaster hofter og korsrygg.',
+        dose:[['Sett','3'],['Reps','12'],['Vekt','20–30 kg'],['Pause','90 s']],
+        front:[], back:['glutes','hamstrings'],
+        steps:['Sitt på gulvet med øvre del av ryggen mot kanten av benken.','Legg en manual på hofta og hold den fast.','Press hofta opp til kroppen er rett fra knær til skuldre.','Klem setet i toppen ett sekund, og senk rolig.'],
+        feel:['Det kjennes tydelig i setet.','Leggene står loddrett i toppen.'],
+        avoid:['Å svaie i korsryggen i toppen.','At knærne faller innover.'],
+        adapt:{kind:HOFTE,text:'Skånsom og god for hoftene. Legg et håndkle under manualen om den trykker.'}},
+      {group:'Økt B', ill:'enarm', name:'Enarms roing', equip:'Manual og benk',
+        why:'Styrker ryggen og musklene som holder skulderbladet på plass, én side om gangen.',
+        dose:[['Sett','3'],['Reps','10'],['Vekt','14–18 kg'],['Pause','60 s']],
+        front:['biceps'], back:['lats','rearDelt','traps'],
+        steps:['Sett ett kne og samme hånd på benken.','Hold manualen i den andre hånden med strak arm.','Dra albuen bakover mot hofta.','Senk rolig. Gjør alle på én side, så bytt.'],
+        feel:['Skulderbladet glir bakover når du drar.','Ryggen er rett og vannrett.'],
+        avoid:['Å vri overkroppen for å få opp vekten.','Å dra albuen rett opp mot taket.'],
+        adapt:{kind:SKULDER,text:'Dra albuen mot hofta, ikke opp mot skulderen. Start med lettere vekt på høyre side.'}},
+      {group:'Økt B', ill:'facepull', name:'Face pull', equip:'Kabelapparat med tau',
+        why:'Styrker bakre skulder og rotatorcuff. Øvelsen er en god motvekt til alle forehand- og servebevegelsene.',
+        dose:[['Sett','3'],['Reps','15'],['Vekt','10–15 kg'],['Pause','45 s']],
+        front:[], back:['rearDelt','rotator','traps'],
+        steps:['Sett tauet i brysthøyde.','Ta tak med håndflatene mot hverandre, og gå et par steg bakover.','Dra tauet mot ansiktet med albuene ut til siden.','Roter hendene bakover på slutten, og slipp rolig tilbake.'],
+        feel:['Det kjennes bak på skuldrene og mellom skulderbladene.','Albuene er i skulderhøyde eller litt lavere.'],
+        avoid:['Å dra med nakken.','Å lene seg bakover.'],
+        adapt:{kind:SKULDER,text:'Fest tauet i brysthøyde, ikke over hodet. Dra mot haken hvis ansiktshøyde er ubehagelig.'}},
+      {group:'Økt B', ill:'woodchop', name:'Kabelvri fra lav til høy', equip:'Kabelapparat',
+        why:'Trener rotasjonen fra bein og hofte gjennom overkroppen. Det er samme kjede som i forehand og backhand.',
+        dose:[['Sett','3'],['Reps','10'],['Vekt','5–10 kg'],['Pause','45 s']],
+        front:['obliques','abs'], back:['glutes'],
+        steps:['Sett håndtaket lavt, og stå med siden til apparatet.','Ta tak med begge hender ved kneet nærmest apparatet.','Vri kroppen og før hendene diagonalt opp til motsatt side. Bakre fot roterer med.','Gå rolig tilbake. Gjør alle på én side, så bytt.'],
+        feel:['Bevegelsen starter i beina og hofta.','Armene er nesten strake hele veien.'],
+        avoid:['Å dra med armene.','Å runde ryggen i startstillingen.'],
+        adapt:{kind:SKULDER,text:'Stopp hendene i brysthøyde, ikke over hodet.'}},
+      {group:'Økt B', ill:'copenhagen', name:'Copenhagen-planke, kort', equip:'Benk',
+        why:'Styrker innsiden av låret. Det beskytter mot lyskeskader, som er vanlige i tennis på grunn av mange sidesteg.',
+        dose:[['Sett','3'],['Hold','15–20 s'],['Side','Begge'],['Pause','45 s']],
+        front:['adductors','obliques'], back:[],
+        steps:['Ligg på siden med albuen i gulvet under skulderen.','Legg kneet og leggen på det øverste beinet på benken.','Løft hofta til kroppen er rett. Nederste bein henger fritt.','Hold, senk rolig, og bytt side.'],
+        feel:['Det kjennes på innsiden av låret på beinet som ligger på benken.'],
+        avoid:['At hofta synker.','Å starte med lang tid. 10 sekunder er en fin start.'],
+        adapt:{kind:HOFTE,text:'Den korte versjonen med kneet på benken er skånsom. Kjenner du det i lysken med en gang, start med 10 sekunder.'}},
+      {group:'Økt B', ill:'tahev', name:'Tåhev på kasse', equip:'Stepkasse og ribbevegg',
+        why:'Styrker leggen og akillessenen. Leggmuskelstrekk er en vanlig skade hos tennisspillere over 40.',
+        dose:[['Sett','3'],['Reps','15'],['Vekt','Kroppsvekt'],['Pause','45 s']],
+        front:[], back:['calves'],
+        steps:['Stå med fremre del av føttene på kanten av en stepkasse.','Hold deg lett i ribbeveggen for balanse.','Senk hælene rolig under kanten.','Løft deg så høyt du kan på tærne.'],
+        feel:['Det strekker i leggen nederst.','Det brenner i leggen mot slutten.'],
+        avoid:['Å sprette i bunnen.','Å gå for fort. Bruk 2 sekunder ned.']}
+    ]
+  },
+  {
+    id:'uttoying', title:'Uttøying', when:'Etter kamp', time:'ca. 15 min',
+    color:'var(--grass)', on:'#FFFFFF', tint:'var(--tint-grass)', mode:'Strekker', ordered:true,
+    intro:'Rolig uttøying etter kamp. Først stående øvelser, så på gulvet. Hofteøvelsene holdes lengst, siden det er hoftene som kjennes etterpå.',
+    gear:['Strikk','Vegg eller dørkarm','Matte'],
+    info:[
+      ['Før du starter','Gå rolig i 2–3 minutter og drikk. Musklene skal fortsatt være varme, så start innen en halvtime etter kampen.'],
+      ['Hvor hardt','Det skal strekke, ikke gjøre vondt. Tenk 3–4 på en skala fra 0 til 10. Ingen vipping eller sprett.'],
+      ['Pust','Pust rolig inn gjennom nesen og langt ut gjennom munnen. Slipp litt mer for hver utpust.'],
+      ['Ømme hofter dagen etter','Gjenta øvelse 6 til 10 om kvelden eller neste morgen. En rolig tur eller sykkeltur dagen etter hjelper også.']
+    ],
+    exercises:[
+      {ill:'leggvegg', name:'Legg mot vegg', equip:'Vegg eller gjerde', min:1.5,
+        why:'Leggene jobber hardt med alle startene og stoppene. To varianter treffer begge de store leggmusklene.',
+        dose:[['Hold','30 s'],['Variant','2'],['Side','Begge']],
+        front:[], back:['calves'],
+        steps:['Sett hendene mot veggen i brysthøyde.','Ta ett bein langt bakover med hælen i bakken og strakt kne. Len deg frem. Hold 30 sekunder.','Ta bakre fot litt frem, og bøy kneet. Hælen er fortsatt i bakken. Hold 30 sekunder.','Bytt bein.'],
+        feel:['Med strakt kne strekker det midt i leggen.','Med bøyd kne strekker det lenger ned, mot hælen.'],
+        avoid:['At hælen løfter seg.','At bakre fot peker utover.']},
+      {ill:'quad', name:'Forside lår stående', equip:'Vegg eller gjerde', min:1,
+        why:'Forsiden av låret bremser deg i hvert stopp og blir ofte stram etter kamp.',
+        dose:[['Hold','30 s'],['Side','Begge']],
+        front:['quads','hipFlexor'], back:[],
+        steps:['Hold deg i veggen med én hånd.','Bøy det andre kneet, og ta tak rundt ankelen.','Ha knærne inntil hverandre.','Stram setet og skyv hofta litt frem.'],
+        feel:['Det strekker foran på låret og opp mot hofta.'],
+        avoid:['Å svaie i korsryggen.','At kneet glir ut til siden.'],
+        adapt:{kind:HOFTE,text:'Når du skyver hofta frem, strekker du også hofteleddsbøyeren. Bruker du en strikk rundt ankelen, slipper du å vri skulderen.'}},
+      {ill:'dorkarm', name:'Bryst i døråpning', equip:'Dørkarm eller gjerdestolpe', min:1,
+        why:'Mange forehander og server strammer brystmusklene. Stramme brystmuskler drar skulderen frem og gir mindre plass i leddet.',
+        dose:[['Hold','30 s'],['Ganger','2']],
+        front:['chest','deltFront'], back:[],
+        steps:['Sett underarmene mot karmen på hver side, med albuene litt under skulderhøyde.','Sett én fot et lite steg frem.','Len deg rolig frem til du kjenner strekk over brystet.'],
+        feel:['Det strekker over brystet, ikke inne i skulderen.'],
+        avoid:['Å henge i armene.','Å skyve hodet frem.'],
+        adapt:{kind:SKULDER,text:'Ha albuene under skulderhøyde, og len deg bare litt fram. Kjenner du det foran i skulderleddet, senk albuene mer eller ta ett steg tilbake.'}},
+      {ill:'bakskulder', name:'Bakre skulder', equip:'Kroppsvekt', min:1,
+        why:'Bakre del av skulderen jobber hardt med å bremse armen etter hvert slag og hver serve.',
+        dose:[['Hold','30 s'],['Side','Begge']],
+        front:[], back:['rearDelt','rotator'],
+        steps:['Før den ene armen over brystet, i brysthøyde.','Legg den andre hånden over albuen.','Dra armen rolig inn mot brystet.'],
+        feel:['Det strekker bak på skulderen.'],
+        avoid:['Å løfte skulderen opp mot øret.','Å dra hardt.'],
+        adapt:{kind:SKULDER,text:'Svært lett trykk på høyre side. Stikker det foran i skulderen, stopp. Den kjente «sleeper stretch» liggende på siden er bevisst utelatt, fordi den ofte irriterer en vond skulder.'}},
+      {ill:'underarm', name:'Underarm og håndledd', equip:'Kroppsvekt', min:2,
+        why:'Underarmen holder racketen gjennom hele kampen. Stramme underarmsmuskler henger sammen med tennisalbue.',
+        dose:[['Hold','30 s'],['Retning','2'],['Arm','Begge']],
+        front:['forearm'], back:[],
+        steps:['Strekk armen frem i brysthøyde med håndflaten ned.','Bøy håndleddet ned med den andre hånden. Hold 30 sekunder.','Snu håndflaten opp, og bøy fingrene bakover. Hold 30 sekunder.','Bytt arm.'],
+        feel:['Håndflaten ned: det strekker på oversiden av underarmen.','Håndflaten opp: det strekker på undersiden.'],
+        avoid:['Å låse albuen hardt.','Å løfte armen over skulderhøyde.']},
+      {ill:'hoftebøyer', name:'Hofteleddsbøyer på kne', equip:'Matte', min:2,
+        why:'Hofteleddsbøyeren løfter låret i hvert steg og blir kort og stram etter mye spill. Det kan gi stive og ømme hofter etterpå.',
+        dose:[['Hold','60 s'],['Side','Begge']],
+        front:['hipFlexor','quads'], back:[],
+        steps:['Sett det ene kneet på matta og den andre foten frem.','Hold overkroppen rett opp.','Stram setet på siden med kneet i matta.','Skyv hofta rolig fremover.'],
+        feel:['Det strekker foran på hofta på bakre bein.'],
+        avoid:['Å svaie i korsryggen.','At fremre kne går langt foran tærne.'],
+        adapt:{kind:HOFTE,text:'Viktigste øvelse for hoftene dine. Hold et helt minutt per side. Legg et håndkle under kneet.'}},
+      {ill:'sommerfugl', name:'Sommerfugl', equip:'Matte', min:1,
+        why:'Strekker innsiden av lårene, som jobber i alle sidesteg og vide utfall.',
+        dose:[['Hold','45 s'],['Ganger','1']],
+        front:['adductors'], back:[],
+        steps:['Sitt på matta med fotsålene mot hverandre.','Ta tak rundt føttene.','La knærne synke mot gulvet.','Press eventuelt knærne lett ned med albuene, og len deg litt frem med rett rygg.'],
+        feel:['Det strekker på innsiden av lårene.'],
+        avoid:['Å runde ryggen mye.','Å presse hardt på knærne.'],
+        adapt:{kind:HOFTE,text:'Er hoftene stive, sett føttene lenger fra kroppen. Det gir et mildere strekk.'}},
+      {ill:'baklårstrikk', name:'Baklår med strikk', equip:'Strikk og matte', min:1.5,
+        why:'Baklårene jobber i hver sprint og hver oppbremsing. Stramme baklår kan også gi stiv korsrygg.',
+        dose:[['Hold','45 s'],['Side','Begge']],
+        front:[], back:['hamstrings','calves'],
+        steps:['Ligg på ryggen med strikken rundt foten.','Bøy det andre kneet, og sett foten i matta.','Løft det strake beinet opp til du kjenner strekk.','Dra rolig i strikken når strekket slipper.'],
+        feel:['Det strekker bak på låret.','Korsryggen ligger i matta.'],
+        avoid:['Å bøye kneet mye.','Å løfte hodet og skuldrene.']},
+      {ill:'figur4', name:'Sete i figur 4', equip:'Matte', min:2,
+        why:'Strekker de dype setemusklene rundt hofteleddet. De blir ofte stramme etter mye løping og rotasjon.',
+        dose:[['Hold','60 s'],['Side','Begge']],
+        front:[], back:['glutes'],
+        steps:['Ligg på ryggen med bøyde knær.','Legg ankelen over motsatt kne.','Ta tak bak låret på beinet du står på.','Dra låret rolig mot deg.'],
+        feel:['Det strekker dypt i setet på siden med ankelen over kneet.'],
+        avoid:['Å løfte hodet.','Å vri hofta.'],
+        adapt:{kind:HOFTE,text:'Hold et helt minutt, og ekstra på siden som er stivest.'}},
+      {ill:'ryggvri', name:'Ryggvri liggende', equip:'Matte', min:1.5,
+        why:'Tennis er rotasjon. Denne øvelsen løser opp i rygg, hofter og skrå magemuskler etter alle slagene.',
+        dose:[['Hold','30 s'],['Ganger','2'],['Side','Begge']],
+        front:['obliques'], back:['lowBack','glutes'],
+        steps:['Ligg på ryggen med bøyde knær og føttene i matta.','Legg armene ut til siden, lavt.','La begge knærne falle rolig til én side. Hodet kan vende motsatt vei.','Hold, og bytt side.'],
+        feel:['Det strekker i siden og nedre del av ryggen.','Skuldrene ligger i matta.'],
+        avoid:['Å tvinge knærne ned i gulvet.'],
+        adapt:{kind:SKULDER,text:'Ha armene skrått ned langs siden, ikke rett ut, hvis høyre skulder murrer.'}}
+    ]
+  }
+];
+
+const MUSCLE_NAMES = {
+  deltFront:'Fremre skulder', chest:'Bryst', biceps:'Biceps', forearm:'Underarm', abs:'Mage',
+  obliques:'Skrå magemuskler', hipFlexor:'Hofteleddsbøyer', quads:'Forside lår', adductors:'Innside lår',
+  shin:'Forside legg', serratus:'Sagtannmuskel', traps:'Øvre rygg', rearDelt:'Bakre skulder', rotator:'Rotatorcuff',
+  lats:'Brede ryggmuskel', triceps:'Triceps', lowBack:'Korsrygg', glutes:'Sete',
+  hamstrings:'Baklår', calves:'Legg'
+};
+
+/* ======================================================
+   MUSKELKART (forenklet kropp)
+   ====================================================== */
+const BASE = `
+<g fill="var(--body)" stroke="var(--body-line)" stroke-width="1">
+  <circle cx="50" cy="16" r="10"/>
+  <rect x="45" y="24" width="10" height="9"/>
+  <path d="M31 36 C40 32 60 32 69 36 L67 70 C66 82 66 90 67 101 L33 101 C34 90 34 82 33 70 Z"/>
+  <rect x="18" y="39" width="11" height="35" rx="5"/><rect x="71" y="39" width="11" height="35" rx="5"/>
+  <rect x="16" y="75" width="10" height="32" rx="5"/><rect x="74" y="75" width="10" height="32" rx="5"/>
+  <circle cx="21" cy="112" r="5"/><circle cx="79" cy="112" r="5"/>
+  <rect x="34" y="99" width="15" height="52" rx="7"/><rect x="51" y="99" width="15" height="52" rx="7"/>
+  <rect x="35.5" y="152" width="12" height="42" rx="6"/><rect x="52.5" y="152" width="12" height="42" rx="6"/>
+  <ellipse cx="41" cy="197" rx="7" ry="3"/><ellipse cx="59" cy="197" rx="7" ry="3"/>
+</g>`;
+const REGIONS = {
+  front:{
+    deltFront:'<ellipse cx="27" cy="42" rx="7" ry="7"/><ellipse cx="73" cy="42" rx="7" ry="7"/>',
+    chest:'<ellipse cx="42" cy="48" rx="8" ry="7"/><ellipse cx="58" cy="48" rx="8" ry="7"/>',
+    biceps:'<ellipse cx="23.5" cy="59" rx="4.5" ry="11"/><ellipse cx="76.5" cy="59" rx="4.5" ry="11"/>',
+    forearm:'<ellipse cx="21" cy="90" rx="4" ry="12"/><ellipse cx="79" cy="90" rx="4" ry="12"/>',
+    abs:'<rect x="43" y="58" width="14" height="36" rx="4"/>',
+    obliques:'<ellipse cx="37.5" cy="78" rx="3.5" ry="12"/><ellipse cx="62.5" cy="78" rx="3.5" ry="12"/>',
+    hipFlexor:'<ellipse cx="41" cy="101" rx="6" ry="5"/><ellipse cx="59" cy="101" rx="6" ry="5"/>',
+    quads:'<ellipse cx="41" cy="126" rx="6" ry="20"/><ellipse cx="59" cy="126" rx="6" ry="20"/>',
+    adductors:'<ellipse cx="47" cy="118" rx="2.3" ry="12"/><ellipse cx="53" cy="118" rx="2.3" ry="12"/>',
+    serratus:'<ellipse cx="35.5" cy="58" rx="2.6" ry="6"/><ellipse cx="64.5" cy="58" rx="2.6" ry="6"/>',
+    shin:'<ellipse cx="41.5" cy="172" rx="4" ry="16"/><ellipse cx="58.5" cy="172" rx="4" ry="16"/>'
+  },
+  back:{
+    traps:'<path d="M40 31 L60 31 L65 38 L50 62 L35 38 Z"/>',
+    rearDelt:'<ellipse cx="27" cy="42" rx="7" ry="7"/><ellipse cx="73" cy="42" rx="7" ry="7"/>',
+    rotator:'<ellipse cx="40" cy="48" rx="5.5" ry="6"/><ellipse cx="60" cy="48" rx="5.5" ry="6"/>',
+    lats:'<path d="M34 56 L44 64 L42 86 L35 78 Z"/><path d="M66 56 L56 64 L58 86 L65 78 Z"/>',
+    triceps:'<ellipse cx="23.5" cy="59" rx="4.5" ry="11"/><ellipse cx="76.5" cy="59" rx="4.5" ry="11"/>',
+    lowBack:'<rect x="44" y="80" width="12" height="16" rx="3"/>',
+    glutes:'<ellipse cx="42" cy="105" rx="8" ry="8"/><ellipse cx="58" cy="105" rx="8" ry="8"/>',
+    hamstrings:'<ellipse cx="41.5" cy="130" rx="6" ry="18"/><ellipse cx="58.5" cy="130" rx="6" ry="18"/>',
+    calves:'<ellipse cx="41.5" cy="168" rx="5" ry="13"/><ellipse cx="58.5" cy="168" rx="5" ry="13"/>'
+  }
+};
+function bodySVG(view, on, label){
+  const r = REGIONS[view];
+  const parts = Object.keys(r).map(k =>
+    `<g fill="${on.includes(k)?'var(--muscle)':'transparent'}" stroke="${on.includes(k)?'none':'var(--body-line)'}" stroke-width=".6">${r[k]}</g>`).join('');
+  return `<svg viewBox="0 0 100 202" role="img" aria-label="${label}">${BASE}${parts}</svg>`;
+}
+
+
+/* ======================================================
+   ILLUSTRASJONER (figur bygget av leddpunkter)
+   p = { head:[x,y], sh:[[x,y],[x,y]], el:[..], ha:[..], hip:[..], kn:[..], ft:[..] }
+   Indeks 0 = venstre side i bildet, 1 = høyre side i bildet.
+   ====================================================== */
+function limb(pts, w, fill='var(--fig)'){
+  const d = 'M' + pts.map(p => p.join(' ')).join(' L');
+  return `<path d="${d}" stroke="var(--ink)" stroke-width="${w+2.6}"/><path d="${d}" stroke="${fill}" stroke-width="${w}"/>`;
+}
+function figure(p, extra){
+  const nk = [(p.sh[0][0]+p.sh[1][0])/2, (p.sh[0][1]+p.sh[1][1])/2];
+  const foot = i => { const f=p.ft[i], dir = i===0?-1:1; return [[f[0],f[1]],[f[0]+dir*6,f[1]]]; };
+  const torso = `M${p.sh[0].join(' ')} L${p.sh[1].join(' ')} L${p.hip[1].join(' ')} L${p.hip[0].join(' ')} Z`;
+  return `<svg viewBox="0 0 120 160" role="img" aria-hidden="true">
+    ${PIL}${p.under||''}
+    ${p.noGround?'':'<path d="M8 147 H112" stroke="var(--body-line)" stroke-width="2" stroke-linecap="round"/>'}
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      ${[0,1].map(i => limb([p.hip[i],p.kn[i],p.ft[i]],10) + limb(foot(i),6)).join('')}
+      ${limb([nk,[p.head[0],p.head[1]+6]],7)}
+      <path d="${torso}" fill="var(--fig)" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round"/>
+      ${[0,1].map(i => limb([p.sh[i],p.el[i],p.ha[i]],7.5)).join('')}
+    </g>
+    <circle cx="${p.head[0]}" cy="${p.head[1]}" r="8.5" fill="var(--fig)" stroke="var(--ink)" stroke-width="2.6"/>
+    ${extra||''}
+  </svg>`;
+}
+const band = (a,b,sag=0) => `<path d="M${a.join(' ')} Q${(a[0]+b[0])/2} ${(a[1]+b[1])/2+sag} ${b.join(' ')}" fill="none" stroke="var(--band)" stroke-width="3" stroke-linecap="round"/>`;
+const arrow = d => `<path d="${d}" fill="none" stroke="var(--arrow)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#pil)"/>`;
+const PIL = `<defs><marker id="pil" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="var(--arrow)"/></marker></defs>`;
+
+const STAND = {head:[60,16], sh:[[46,32],[74,32]], hip:[[51,76],[69,76]], kn:[[51,108],[69,108]], ft:[[51,141],[69,141]]};
+
+const ILL = {
+  utadrotasjon:[
+    figure({...STAND, el:[[44,57],[76,57]], ha:[[53,64],[67,64]]},
+      PIL + band([53,64],[67,64],1)),
+    figure({...STAND, el:[[44,57],[76,57]], ha:[[24,60],[96,60]]},
+      PIL + band([24,60],[96,60],0) + arrow('M38 72 Q30 72 24 68') + arrow('M82 72 Q90 72 96 68'))
+  ],
+  sideutfall:[
+    figure({head:[60,16], sh:[[46,32],[74,32]], el:[[43,55],[77,55]], ha:[[56,48],[64,48]],
+            hip:[[51,76],[69,76]], kn:[[43,108],[77,108]], ft:[[34,141],[86,141]]}),
+    figure({head:[72,33], sh:[[58,49],[86,49]], el:[[57,71],[87,71]], ha:[[68,64],[76,64]],
+            hip:[[63,92],[81,92]], kn:[[48,117],[92,114]], ft:[[34,141],[86,141]]},
+      PIL + arrow('M40 20 H80'))
+  ]
+};
+function side(p, extra){
+  const f = p.face || 1;
+  const top = Math.min(0, p.head[1]-12);
+  const toe = i => (p.toe && p.toe[i]) || [p.ft[i][0]+f*8, p.ft[i][1]];
+  const leg = (i,fill) => limb([p.hip,p.kn[i],p.ft[i]],10,fill) + limb([p.ft[i],toe(i)],6,fill);
+  const arm = (i,fill) => limb([p.sh,p.el[i],p.ha[i]],7.5,fill);
+  return `<svg viewBox="0 ${top} 120 ${160-top}" role="img" aria-hidden="true">
+    ${PIL}${p.under||''}
+    <path d="M8 147 H112" stroke="var(--body-line)" stroke-width="2" stroke-linecap="round"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      ${leg(0,'var(--body)')}${arm(0,'var(--body)')}
+      ${limb([p.sh,p.head],7)}
+      ${limb([p.sh,p.hip],17)}
+      ${leg(1)}${arm(1)}
+    </g>
+    <circle cx="${p.head[0]}" cy="${p.head[1]}" r="8.5" fill="var(--fig)" stroke="var(--ink)" stroke-width="2.6"/>
+    ${extra||''}
+  </svg>`;
+}
+const racket = (h, ang) => `<g transform="translate(${h[0]} ${h[1]}) rotate(${ang})"><path d="M0 0 H12" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><ellipse cx="20.5" cy="0" rx="9" ry="6.5" fill="var(--fig)" stroke="var(--ink)" stroke-width="2.4"/></g>`;
+const circ = (cx,cy,r) => { const a=-60*Math.PI/180; return arrow(`M${cx+r} ${cy} A${r} ${r} 0 1 1 ${(cx+r*Math.cos(a)).toFixed(1)} ${(cy+r*Math.sin(a)).toFixed(1)}`); };
+const wall = x => `<path d="M${x} 6 V147" stroke="var(--body-line)" stroke-width="5" stroke-linecap="round"/>`;
+const READY = {head:[60,20], sh:[[46,36],[74,36]], el:[[41,58],[79,58]], ha:[[51,70],[69,70]], hip:[[51,80],[69,80]], kn:[[48,110],[72,110]], ft:[[50,141],[70,141]]};
+
+Object.assign(ILL, {
+  jogg:[
+    [side({head:[66,18], sh:[62,34], hip:[57,78], el:[[70,52],[50,54]], ha:[[78,44],[54,70]],
+           kn:[[46,104],[62,108]], ft:[[36,122],[58,141]]}, PIL+arrow('M78 140 H108')), 'Rolig jogg'],
+    [side({head:[66,18], sh:[62,34], hip:[57,78], el:[[50,54],[70,52]], ha:[[54,70],[78,44]],
+           kn:[[62,108],[70,100]], ft:[[58,141],[64,128]]}), 'Små, lette steg']
+  ],
+  fotarbeid:[
+    [figure(READY), 'Klarstilling'],
+    [figure({head:[68,20], sh:[[54,36],[82,36]], el:[[49,58],[87,58]], ha:[[59,70],[77,70]],
+             hip:[[59,80],[77,80]], kn:[[52,110],[86,110]], ft:[[44,141],[94,141]]}, PIL+arrow('M50 8 H86')), 'Sidesteg']
+  ],
+  armsirkler:[
+    [figure({...STAND, el:[[31,37],[89,37]], ha:[[16,42],[104,42]]}, PIL+circ(16,42,6)+circ(104,42,6)), 'Små sirkler'],
+    [figure({...STAND, el:[[31,37],[89,37]], ha:[[16,42],[104,42]]}, PIL+circ(16,42,11)+circ(104,42,11)), 'Større sirkler']
+  ],
+  pullapart:[
+    figure({...STAND, el:[[46,40],[74,40]], ha:[[50,46],[70,46]]}, PIL+band([50,46],[70,46],0)),
+    figure({...STAND, el:[[30,40],[90,40]], ha:[[14,42],[106,42]]},
+      PIL+band([14,42],[106,42],0)+arrow('M38 52 H18')+arrow('M82 52 H102'))
+  ],
+  skulderblad:[
+    [side({head:[76,24], sh:[69,40], hip:[54,84], el:[[86,42],[86,44]], ha:[[103,46],[103,48]],
+           kn:[[46,112],[48,112]], ft:[[40,141],[42,141]]}, wall(106)), 'Skyv ut'],
+    [side({head:[80,26], sh:[73,43], hip:[56,85], el:[[88,44],[88,46]], ha:[[103,46],[103,48]],
+           kn:[[47,112],[49,112]], ft:[[40,141],[42,141]]}, wall(106)+PIL+arrow('M46 40 L57 48')), 'Synk inn']
+  ],
+  hofteopner:[
+    [figure({...STAND, el:[[32,48],[80,56]], ha:[[16,58],[76,74]], kn:[[51,108],[70,84]], ft:[[51,141],[72,112]]}, wall(10)), 'Kne frem'],
+    [figure({...STAND, el:[[32,48],[80,56]], ha:[[16,58],[76,74]], kn:[[51,108],[94,80]], ft:[[51,141],[94,108]]},
+      wall(10)+PIL+arrow('M74 66 Q92 60 102 72')), 'Kne ut til siden']
+  ],
+  utfallrot:[
+    [side({head:[61,36], sh:[60,52], hip:[59,96], el:[[66,72],[64,72]], ha:[[72,62],[70,62]],
+           kn:[[44,134],[82,110]], ft:[[30,141],[82,141]], toe:[[24,137],null]}), 'Steg frem'],
+    [side({head:[61,36], sh:[60,52], hip:[59,96], el:[[80,56],[42,56]], ha:[[98,58],[24,58]],
+           kn:[[44,134],[82,110]], ft:[[30,141],[82,141]], toe:[[24,137],null]},
+      PIL+arrow('M44 74 Q60 84 78 74')), 'Vri mot fremre bein']
+  ],
+  skygge:[
+    [figure({...READY, el:[[36,54],[82,56]], ha:[[22,66],[70,68]]}, racket([22,66],-150)), 'Bakoversving'],
+    [figure({...READY, el:[[62,54],[82,56]], ha:[[86,42],[70,68]]},
+      racket([86,42],-55)+PIL+arrow('M22 84 Q56 104 94 62')), 'Gjennomsving']
+  ],
+  splitstep:[
+    [figure({...READY, hip:[[51,74],[69,74]], kn:[[48,102],[72,102]], ft:[[50,132],[70,132]], head:[60,14], sh:[[46,30],[74,30]], el:[[41,52],[79,52]], ha:[[51,64],[69,64]]},
+      PIL+arrow('M60 146 V138')), 'Lite hopp'],
+    [figure({head:[60,26], sh:[[46,42],[74,42]], el:[[40,64],[80,64]], ha:[[50,76],[70,76]],
+             hip:[[50,88],[70,88]], kn:[[42,114],[78,114]], ft:[[40,141],[80,141]]}, PIL+arrow('M88 128 H112')), 'Land og gå']
+  ],
+  spurt:[
+    [side({head:[76,40], sh:[68,54], hip:[52,88], el:[[82,64],[58,70]], ha:[[90,56],[52,84]],
+           kn:[[42,116],[68,108]], ft:[[30,141],[62,141]]}), 'Lav start'],
+    [side({head:[72,20], sh:[66,36], hip:[58,80], el:[[52,56],[74,54]], ha:[[46,72],[82,42]],
+           kn:[[50,110],[78,92]], ft:[[38,140],[72,118]]}, PIL+arrow('M84 12 H110')), 'Full fart']
+  ]
+});
+/* ---------- Utstyr ---------- */
+const kb = (x,y) => `<g><path d="M${x-4} ${y-5} Q${x} ${y-13} ${x+4} ${y-5}" fill="none" stroke="var(--ink)" stroke-width="2.4"/><circle cx="${x}" cy="${y}" r="6.5" fill="var(--ink)"/></g>`;
+const db = (x,y) => `<g><rect x="${x-6}" y="${y-1.5}" width="12" height="3" fill="var(--ink)"/><rect x="${x-8}" y="${y-5}" width="4" height="10" rx="1" fill="var(--ink)"/><rect x="${x+4}" y="${y-5}" width="4" height="10" rx="1" fill="var(--ink)"/></g>`;
+const bench = (x1,x2,y) => `<g><rect x="${x1}" y="${y}" width="${x2-x1}" height="6" rx="2" fill="var(--body)" stroke="var(--body-line)" stroke-width="1.5"/><path d="M${x1+5} ${y+6} V147 M${x2-5} ${y+6} V147" stroke="var(--body-line)" stroke-width="3"/></g>`;
+const column = (x, py) => `<g><rect x="${x}" y="4" width="9" height="143" rx="1.5" fill="var(--body)" stroke="var(--body-line)" stroke-width="1.5"/><circle cx="${x+4.5}" cy="${py}" r="4" fill="var(--fig)" stroke="var(--ink)" stroke-width="1.8"/></g>`;
+const cable = (a,b) => `<path d="M${a.join(' ')} L${b.join(' ')}" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="0"/>`;
+const box = (x1,x2,y) => `<rect x="${x1}" y="${y}" width="${x2-x1}" height="${147-y}" rx="2" fill="var(--body)" stroke="var(--body-line)" stroke-width="1.5"/>`;
+const bars = x => `<g stroke="var(--body-line)" stroke-width="2"><path d="M${x} -20 V147 M${x+10} -20 V147"/>${[0,1,2,3,4,5,6,7,8].map(i=>`<path d="M${x} ${-10+i*17} H${x+10}"/>`).join('')}</g>`;
+
+Object.assign(ILL, {
+  goblet:[
+    side({head:[62,18], sh:[60,34], hip:[58,78], el:[[66,58],[64,58]], ha:[[70,46],[68,46]],
+          kn:[[61,110],[60,110]], ft:[[59,141],[58,141]]}, kb(70,54)),
+    side({head:[61,46], sh:[56,62], hip:[42,104], el:[[64,84],[62,84]], ha:[[68,72],[66,72]],
+          kn:[[71,107],[70,106]], ft:[[63,141],[62,141]]}, kb(68,80)+PIL+arrow('M96 60 V92'))
+  ],
+  rdl:[
+    side({head:[62,18], sh:[60,34], hip:[58,78], el:[[62,57],[61,57]], ha:[[63,80],[62,80]],
+          kn:[[61,110],[60,110]], ft:[[59,141],[58,141]]}, db(62,82)),
+    side({head:[92,56], sh:[82,64], hip:[46,80], el:[[83,82],[82,82]], ha:[[84,102],[83,102]],
+          kn:[[56,110],[55,110]], ft:[[54,141],[53,141]]}, db(83,104)+PIL+arrow('M44 62 L28 62'))
+  ],
+  roing:[
+    side({under:column(103,96)+box(30,66,110)+'<rect x="94" y="100" width="6" height="30" rx="2" fill="var(--body)" stroke="var(--body-line)" stroke-width="1.5"/>'+cable([107,96],[96,76]),
+          head:[56,42], sh:[54,58], hip:[50,104], el:[[74,68],[75,67]], ha:[[96,76],[96,75]],
+          kn:[[74,94],[74,95]], ft:[[92,114],[92,115]], toe:[[95,104],[95,105]]}),
+    side({under:column(103,96)+box(30,66,110)+'<rect x="94" y="100" width="6" height="30" rx="2" fill="var(--body)" stroke="var(--body-line)" stroke-width="1.5"/>'+cable([107,96],[72,82]),
+          head:[54,42], sh:[52,58], hip:[50,104], el:[[38,78],[39,77]], ha:[[72,82],[72,81]],
+          kn:[[74,94],[74,95]], ft:[[92,114],[92,115]], toe:[[95,104],[95,105]]}, PIL+arrow('M88 70 H70'))
+  ],
+  armhev:[
+    side({under:'<path d="M112 20 V147" stroke="var(--body-line)" stroke-width="5"/>',
+          head:[78,40], sh:[69,53], hip:[44,89], el:[[87,66],[86,66]], ha:[[105,78],[104,78]],
+          kn:[[26,115],[25,115]], ft:[[8,141],[7,141]], toe:[[14,141],[13,141]]},
+      '<circle cx="105" cy="80" r="3.5" fill="var(--ink)"/>'),
+    side({under:'<path d="M112 20 V147" stroke="var(--body-line)" stroke-width="5"/>',
+          head:[103,62], sh:[92,72], hip:[57,101], el:[[80,91],[79,91]], ha:[[105,78],[104,78]],
+          kn:[[32,121],[31,121]], ft:[[8,141],[7,141]], toe:[[14,141],[13,141]]},
+      '<circle cx="105" cy="80" r="3.5" fill="var(--ink)"/>'+PIL+arrow('M64 56 L76 68'))
+  ],
+  utrotkabel:[
+    figure({...STAND, el:[[42,56],[76,57]], ha:[[40,78],[62,64]]}, column(2,60).replace('<g>','<g>')+cable([10,60],[62,64])),
+    figure({...STAND, el:[[42,56],[76,57]], ha:[[40,78],[98,60]]}, column(2,60)+cable([10,60],[98,60])+PIL+arrow('M74 74 Q90 76 100 68'))
+  ],
+  sidegange:[
+    figure({head:[60,24], sh:[[46,40],[74,40]], el:[[41,62],[79,62]], ha:[[50,74],[70,74]],
+            hip:[[51,84],[69,84]], kn:[[48,112],[72,112]], ft:[[49,141],[71,141]]}, band([48,110],[72,110],0)),
+    figure({head:[66,24], sh:[[52,40],[80,40]], el:[[47,62],[85,62]], ha:[[56,74],[76,74]],
+            hip:[[57,84],[75,84]], kn:[[48,112],[86,112]], ft:[[44,141],[92,141]]}, band([48,110],[86,110],0)+PIL+arrow('M50 10 H86'))
+  ],
+  pallof:[
+    side({under:column(52,52)+cable([56,52],[74,50]), head:[62,18], sh:[60,34], hip:[58,78],
+          el:[[66,58],[65,58]], ha:[[74,50],[73,50]], kn:[[61,110],[60,110]], ft:[[59,141],[58,141]]}),
+    side({under:column(52,52)+cable([56,52],[102,44]), head:[62,18], sh:[60,34], hip:[58,78],
+          el:[[82,39],[81,39]], ha:[[103,44],[102,44]], kn:[[61,110],[60,110]], ft:[[59,141],[58,141]]}, PIL+arrow('M76 60 H100'))
+  ],
+  bulgarsk:[
+    side({under:bench(2,40,114), head:[64,18], sh:[63,34], hip:[62,78], el:[[63,57],[62,57]], ha:[[63,80],[62,80]],
+          kn:[[44,106],[68,110]], ft:[[28,110],[66,141]], toe:[[22,112],null]}, db(62,82)),
+    side({under:bench(2,40,114), head:[62,42], sh:[58,58], hip:[50,102], el:[[58,80],[57,80]], ha:[[58,102],[57,102]],
+          kn:[[40,132],[76,108]], ft:[[26,110],[70,141]], toe:[[20,112],null]}, db(57,104)+PIL+arrow('M96 70 V100'))
+  ],
+  hoftehev:[
+    side({under:bench(0,26,100), head:[10,92], sh:[22,98], hip:[50,126], el:[[36,114],[37,113]], ha:[[50,120],[51,119]],
+          kn:[[82,112],[83,112]], ft:[[88,141],[89,141]]}, db(51,118)),
+    side({under:bench(0,26,100), head:[10,92], sh:[22,98], hip:[57,104], el:[[40,104],[41,103]], ha:[[56,99],[57,98]],
+          kn:[[88,110],[89,110]], ft:[[88,141],[89,141]]}, db(57,97)+PIL+arrow('M64 134 V112'))
+  ],
+  enarm:[
+    side({under:bench(24,98,106), head:[100,80], sh:[88,86], hip:[48,90], el:[[90,96],[88,108]], ha:[[92,105],[88,128]],
+          kn:[[52,104],[44,118]], ft:[[30,104],[42,141]], toe:[[24,104],null]}, db(88,130)),
+    side({under:bench(24,98,106), head:[100,80], sh:[88,86], hip:[48,90], el:[[90,96],[70,74]], ha:[[92,105],[74,96]],
+          kn:[[52,104],[44,118]], ft:[[30,104],[42,141]], toe:[[24,104],null]}, db(74,98)+PIL+arrow('M100 124 L100 100'))
+  ],
+  facepull:[
+    side({face:-1, under:column(3,40)+cable([7.5,40],[26,40]), head:[54,18], sh:[56,34], hip:[60,78],
+          el:[[41,38],[40,38]], ha:[[26,40],[25,40]], kn:[[60,110],[61,110]], ft:[[60,141],[61,141]]}),
+    side({face:-1, under:column(3,40)+cable([7.5,40],[44,22]), head:[54,18], sh:[56,34], hip:[60,78],
+          el:[[67,26],[66,27]], ha:[[44,22],[43,23]], kn:[[60,110],[61,110]], ft:[[60,141],[61,141]]}, PIL+arrow('M26 56 H48'))
+  ],
+  woodchop:[
+    figure({head:[50,30], sh:[[38,46],[64,44]], el:[[34,70],[48,70]], ha:[[32,94],[34,94]],
+            hip:[[49,88],[67,88]], kn:[[41,114],[73,114]], ft:[[44,141],[72,141]]}, column(2,136)+cable([6.5,136],[33,94])),
+    figure({head:[62,16], sh:[[48,32],[76,32]], el:[[70,40],[86,36]], ha:[[92,44],[93,44]],
+            hip:[[52,76],[70,76]], kn:[[52,108],[70,108]], ft:[[50,141],[72,141]]}, column(2,136)+cable([6.5,136],[92,44])+PIL+arrow('M30 112 Q60 96 104 34'))
+  ],
+  copenhagen:[
+    [side({under:bench(80,118,112), head:[16,116], sh:[30,124], hip:[60,136], el:[[30,141],[46,116]], ha:[[12,141],[58,130]],
+          kn:[[84,138],[92,110]], ft:[[100,141],[110,110]], toe:[[106,141],[116,110]]}), 'Hofta nede'],
+    [side({under:bench(80,118,112), head:[16,112], sh:[30,120], hip:[62,115], el:[[30,141],[46,106]], ha:[[12,141],[60,110]],
+          kn:[[86,124],[92,110]], ft:[[94,108],[110,110]], toe:[[100,108],[116,110]]}, PIL+arrow('M62 144 V124')), 'Hofta opp']
+  ],
+  tahev:[
+    side({under:bars(104)+box(46,92,128), head:[44,0], sh:[44,16], hip:[42,62], el:[[54,36],[64,34]], ha:[[60,52],[104,30]],
+          kn:[[45,96],[44,96]], ft:[[42,133],[41,133]], toe:[[54,128],[53,128]]}),
+    side({under:bars(104)+box(46,92,128), head:[48,-14], sh:[48,2], hip:[46,48], el:[[58,22],[68,20]], ha:[[64,38],[104,16]],
+          kn:[[49,82],[48,82]], ft:[[46,116],[45,116]], toe:[[54,128],[53,128]]}, PIL+arrow('M28 60 V36'))
+  ]
+});
+const post = x => `<path d="M${x} 4 V147" stroke="var(--body-line)" stroke-width="5" stroke-linecap="round"/>`;
+const mat = (x1,x2) => `<rect x="${x1}" y="143" width="${x2-x1}" height="4" rx="1" fill="var(--body)"/>`;
+const hand = (a,b) => `<g fill="none" stroke-linecap="round">${limb([a,b],5)}</g>`;
+
+Object.assign(ILL, {
+  leggvegg:[
+    [side({under:post(106), head:[80,30], sh:[73,44], hip:[58,84], el:[[90,48],[89,49]], ha:[[103,46],[102,47]],
+           kn:[[76,110],[46,112]], ft:[[74,141],[34,141]]}), 'Strakt kne'],
+    [side({under:post(106), head:[82,36], sh:[75,50], hip:[60,90], el:[[91,54],[90,55]], ha:[[103,52],[102,53]],
+           kn:[[78,114],[52,116]], ft:[[76,141],[42,141]]}), 'Bøyd kne']
+  ],
+  quad:[
+    [side({under:post(106), head:[62,18], sh:[60,34], hip:[58,78], el:[[80,42],[50,58]], ha:[[103,44],[44,82]],
+           kn:[[60,110],[58,108]], ft:[[58,141],[44,84]], toe:[null,[40,90]]}), 'Hold rundt ankelen'],
+    [side({under:post(106), head:[63,18], sh:[61,34], hip:[61,78], el:[[81,42],[51,58]], ha:[[103,44],[42,84]],
+           kn:[[61,110],[54,110]], ft:[[58,141],[42,86]], toe:[null,[38,92]]}, PIL+arrow('M44 70 H58')), 'Skyv hofta frem']
+  ],
+  dorkarm:[
+    [figure({...STAND, el:[[22,40],[98,40]], ha:[[22,18],[98,18]]}, post(14)+post(106)), 'Underarmene mot karmen'],
+    [side({under:post(48), head:[72,22], sh:[66,38], hip:[58,80], el:[[50,44],[49,45]], ha:[[50,22],[49,23]],
+           kn:[[72,108],[56,112]], ft:[[70,141],[52,141]]}, PIL+arrow('M84 64 H104')), 'Len deg litt frem']
+  ],
+  bakskulder:[
+    [figure({...STAND, el:[[68,38],[84,54]], ha:[[90,42],[70,40]]}), 'Armen over brystet'],
+    [figure({...STAND, el:[[66,42],[82,56]], ha:[[86,48],[66,44]]}, PIL+arrow('M104 46 L94 46')), 'Dra rolig inn']
+  ],
+  underarm:[
+    [side({head:[62,18], sh:[60,34], hip:[58,78], el:[[82,52],[82,42]], ha:[[100,46],[103,48]],
+           kn:[[61,110],[60,110]], ft:[[59,141],[58,141]]}, hand([103,48],[106,59])), 'Håndflaten ned'],
+    [side({head:[62,18], sh:[60,34], hip:[58,78], el:[[82,52],[82,42]], ha:[[100,40],[103,48]],
+           kn:[[61,110],[60,110]], ft:[[59,141],[58,141]]}, hand([103,48],[106,37])), 'Håndflaten opp']
+  ],
+  hoftebøyer:[
+    [side({under:mat(10,110), head:[59,44], sh:[58,60], hip:[56,104], el:[[66,82],[67,82]], ha:[[80,100],[81,100]],
+           kn:[[82,106],[44,138]], ft:[[80,141],[22,140]], toe:[null,[16,141]]}), 'Utgangsstilling'],
+    [side({under:mat(10,110), head:[65,48], sh:[64,64], hip:[63,108], el:[[72,86],[73,86]], ha:[[84,102],[85,102]],
+           kn:[[86,110],[44,138]], ft:[[82,141],[22,140]], toe:[null,[16,141]]}, PIL+arrow('M50 98 H64')), 'Skyv hofta frem']
+  ],
+  sommerfugl:[
+    [figure({noGround:true, under:mat(6,114), head:[60,76], sh:[[46,92],[74,92]], el:[[40,114],[80,114]], ha:[[54,136],[66,136]],
+             hip:[[51,136],[69,136]], kn:[[22,124],[98,124]], ft:[[56,141],[64,141]]}), 'Sålene mot hverandre'],
+    [figure({noGround:true, under:mat(6,114), head:[60,84], sh:[[46,99],[74,99]], el:[[34,120],[86,120]], ha:[[54,136],[66,136]],
+             hip:[[51,136],[69,136]], kn:[[20,132],[100,132]], ft:[[56,141],[64,141]]}, PIL+arrow('M20 110 V122')+arrow('M100 110 V122')), 'Knærne mot gulvet']
+  ],
+  baklårstrikk:[
+    side({under:mat(4,116), head:[12,134], sh:[26,138], hip:[64,138], el:[[42,124],[43,124]], ha:[[60,114],[61,114]],
+          kn:[[86,116],[76,110]], ft:[[100,141],[88,82]], toe:[[106,141],[80,78]]}, band([60,114],[86,80],4)),
+    side({under:mat(4,116), head:[12,134], sh:[26,138], hip:[64,138], el:[[42,122],[43,122]], ha:[[58,110],[59,110]],
+          kn:[[86,116],[68,106]], ft:[[100,141],[72,76]], toe:[[106,141],[64,74]]}, band([58,110],[70,76],4)+PIL+arrow('M96 86 Q90 74 82 70'))
+  ],
+  figur4:[
+    [side({under:mat(4,116), head:[12,134], sh:[26,138], hip:[64,138], el:[[42,124],[43,124]], ha:[[56,128],[57,128]],
+           kn:[[84,108],[76,112]], ft:[[100,141],[86,106]]}), 'Ankel over kne'],
+    [side({under:mat(4,116), head:[12,134], sh:[26,138], hip:[64,138], el:[[44,118],[45,118]], ha:[[66,108],[67,108]],
+           kn:[[74,104],[66,110]], ft:[[94,98],[78,100]]}, PIL+arrow('M100 90 Q92 84 84 86')), 'Dra låret mot deg']
+  ],
+  ryggvri:[
+    [figure({noGround:true, under:'<rect x="4" y="2" width="112" height="140" rx="4" fill="var(--body)" opacity=".6"/>',
+             head:[60,18], sh:[[46,34],[74,34]], el:[[30,50],[90,50]], ha:[[18,66],[102,66]],
+             hip:[[51,78],[69,78]], kn:[[52,98],[68,98]], ft:[[53,116],[67,116]]}), 'Knærne opp'],
+    [figure({noGround:true, under:'<rect x="4" y="2" width="112" height="140" rx="4" fill="var(--body)" opacity=".6"/>',
+             head:[56,18], sh:[[46,34],[74,34]], el:[[30,50],[90,50]], ha:[[18,66],[102,66]],
+             hip:[[52,78],[70,78]], kn:[[82,96],[90,88]], ft:[[60,114],[68,110]]}, PIL+arrow('M76 112 Q94 112 100 98')), 'Knærne til siden']
+  ]
+});
+
+
+
+
+/* ======================================================
+   SMÅ IKONER
+   ====================================================== */
+const I = {
+  right:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
+  left:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+  tick:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>',
+  cross:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  care:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v5.5M12 16.5v.5"/></svg>',
+  person:'<svg viewBox="0 0 40 80" fill="currentColor" aria-hidden="true"><circle cx="20" cy="8" r="7"/><rect x="11" y="17" width="18" height="30" rx="7"/><rect x="12" y="44" width="7" height="34" rx="3.5"/><rect x="21" y="44" width="7" height="34" rx="3.5"/></svg>'
+};
+const ADAPT_TITLE = {skulder:'Med vond skulder', hofte:'For hoftene'};
+
+/* ======================================================
+   VISNINGER
+   ====================================================== */
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const vars = s => `--c:${s.color};--on:${s.on};--tint:${s.tint}`;
+
+function home(){
+  document.title = 'Tennisform';
+  return `
+  <header class="hero">
+    <div class="wrap">
+      <div class="htxt">
+        <h1>Tennisform</h1>
+        <p>Oppvarming, forebyggende styrketrening og uttøying for tennisspillere.</p>
+      </div>
+      <svg class="lines" viewBox="-4 -4 117.7 245.7" aria-hidden="true">
+        <g fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2.6" stroke-linecap="square">
+          <path d="M0 0 H109.7 V237.7 H0 Z"/>
+          <path d="M13.7 0 V237.7 M96 0 V237.7"/>
+          <path d="M13.7 54.85 H96 M13.7 182.85 H96 M54.85 54.85 V182.85"/>
+          <path d="M54.85 0 V4 M54.85 233.7 V237.7"/>
+        </g>
+        <path d="M-3 118.85 H112.7" stroke="#fff" stroke-width="3.5" stroke-dasharray="1.5 2.5"/>
+      </svg>
+    </div>
+  </header>
+  <div class="wrap">
+    <ul class="areas">
+      ${SECTIONS.map(s => `
+      <li><a class="area" href="#/${s.id}" style="${vars(s)}">
+        <span class="strip"></span>
+        <span class="txt"><h2>${s.title}</h2><p>${s.when}. ${s.exercises.length} øvelser, ${s.time}.</p></span>
+        <span class="chev">${I.right}</span>
+      </a></li>`).join('')}
+    </ul>
+    <section class="note">
+      <h2>Tilpasset deg</h2>
+      <p>Øvelsene tar hensyn til <strong>vond høyre skulder</strong> som forverres av serven, og <strong>ømme hofter</strong> etter mye spill. Der det gjelder, står det hvordan du justerer øvelsen.</p>
+    </section>
+    <footer>Stopp ved skarp eller økende smerte. Vedvarende skuldersmerter bør sjekkes av fysioterapeut eller lege.</footer>
+  </div>`;
+}
+
+function section(s){
+  document.title = s.title + ' – Tennisform';
+  const tag = s.ordered ? 'ol' : 'ul';
+  let lastGroup = null, html = '', open = false, k = 0;
+  s.exercises.forEach((x,i) => {
+    if (x.group && x.group !== lastGroup){
+      if (open) html += `</${tag}>`;
+      html += `<h2 class="group">${x.group}</h2><${tag} class="xlist">`;
+      lastGroup = x.group; open = true; k = 0;
+    }
+    if (!open){ html += `<${tag} class="xlist">`; open = true; }
+    k++;
+    const view = (x.back.length > x.front.length) ? 'back' : 'front';
+    const short = x.dose.slice(0,2).map(d => `${d[0].toLowerCase()} ${d[1]}`).join(', ');
+    html += `<li><a class="xrow" href="#/${s.id}/${i+1}">
+      <span class="thumb">${bodySVG(view, view==='back'?x.back:x.front, 'Muskler')}</span>
+      <span><h3>${s.ordered?`<span class="num">${k}</span>`:''}${esc(x.name)}</h3>
+        <p>${esc(x.equip)}. ${x.min ? 'Ca. '+String(x.min).replace('.',',')+' min' : esc(short.charAt(0).toUpperCase()+short.slice(1))}.</p>
+        ${x.adapt?`<span class="flag">${ADAPT_TITLE[x.adapt.kind]}</span>`:''}</span>
+      <span class="chev">${I.right}</span></a></li>`;
+  });
+  html += `</${tag}>`;
+  const info = s.info ? `<details class="info"><summary>Slik bruker du programmet</summary>
+      <dl>${s.info.map(([t,d]) => `<dt>${t}</dt><dd>${esc(d)}</dd>`).join('')}</dl></details>` : '';
+  return `
+  <nav class="topbar"><div class="wrap"><a class="back" href="#/">${I.left}Forside</a></div></nav>
+  <header class="shead" style="${vars(s)}"><div class="wrap">
+    <h1>${s.title}</h1>
+    <p>${s.intro}</p>
+    <div class="meta"><span class="pill">${s.when}</span><span class="pill">${s.time}</span><span class="pill">${s.gear.join(', ')}</span></div>
+  </div></header>
+  <div class="wrap" style="${vars(s)}">${info}${html}
+    <footer>Stopp ved skarp eller økende smerte.</footer>
+  </div>`;
+}
+
+function exercise(s, n){
+  const x = s.exercises[n-1];
+  document.title = x.name + ' – Tennisform';
+  const all = [...x.front, ...x.back];
+  const sib = s.exercises.map((e,i) => ({e, i:i+1})).filter(o => o.e.group === x.group);
+  const pos = sib.findIndex(o => o.i === n);
+  const prevO = sib[pos-1], nextO = sib[pos+1];
+  const prev = prevO && prevO.e, next = nextO && nextO.e;
+  return `
+  <nav class="topbar"><div class="wrap">
+    <a class="back" href="#/${s.id}">${I.left}${s.title}</a>
+    <span class="count">${x.group?x.group+': ':''}${pos+1} av ${sib.length}</span>
+  </div></nav>
+  <div class="wrap" style="${vars(s)}">
+    <header class="xhead">
+      <div class="rule"></div>
+      <h1>${esc(x.name)}</h1>
+      <p class="equip">${esc(x.equip)}${x.group?'. '+esc(x.group):''}${x.min?'. Ca. '+String(x.min).replace('.',',')+' min':''}</p>
+      ${x.why?`<p class="why">${esc(x.why)}</p>`:''}
+    </header>
+
+    <section class="panel" aria-label="Illustrasjon og muskler">
+      <div class="frames">
+        ${x.ill && ILL[x.ill]
+          ? ILL[x.ill].map((f,k) => { const [svg,cap] = Array.isArray(f) ? f : [f, k?'Slutt':'Start']; return `<figure class="frame ill">${svg}<figcaption>${cap}</figcaption></figure>`; }).join('')
+          : `<div class="frame">${I.person}<span><b>Start</b><br>Illustrasjon kommer</span></div>
+             <div class="frame">${I.person}<span><b>Slutt</b><br>Illustrasjon kommer</span></div>`}
+      </div>
+      <div class="mapwrap">
+        <div class="maps">
+          <figure>${bodySVG('front', x.front, 'Forfra')}Forfra</figure>
+          <figure>${bodySVG('back', x.back, 'Bakfra')}Bakfra</figure>
+        </div>
+        <div class="legend">
+          <h2>${s.mode}</h2>
+          <ul>${all.map(m => `<li>${MUSCLE_NAMES[m]}</li>`).join('')}</ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="board" role="list" aria-label="Dosering">
+      ${x.dose.map(d => `<div role="listitem"><span>${d[0]}</span><strong>${d[1]}</strong></div>`).join('')}
+    </div>
+
+    <section class="block"><h2>Slik gjør du</h2>
+      <ol class="steps">${x.steps.map(t => `<li>${esc(t)}</li>`).join('')}</ol></section>
+
+    <section class="block"><h2>Slik vet du at det er riktig</h2>
+      <ul class="ticks">${x.feel.map(t => `<li>${I.tick}<span>${esc(t)}</span></li>`).join('')}</ul></section>
+
+    <section class="block"><h2>Unngå</h2>
+      <ul class="cross">${x.avoid.map(t => `<li>${I.cross}<span>${esc(t)}</span></li>`).join('')}</ul></section>
+
+    ${x.adapt ? `<aside class="adapt"><h2>${I.care}${ADAPT_TITLE[x.adapt.kind]}</h2><p>${esc(x.adapt.text)}</p></aside>` : ''}
+
+    <nav class="pager" aria-label="Neste og forrige øvelse">
+      ${prev ? `<a href="#/${s.id}/${prevO.i}"><small>Forrige</small><b>${esc(prev.name)}</b></a>` : '<span></span>'}
+      ${next ? `<a class="next" href="#/${s.id}/${nextO.i}"><small>Neste</small><b>${esc(next.name)}</b></a>`
+             : `<a class="next" href="#/${s.id}"><small>Ferdig</small><b>Tilbake til oversikten</b></a>`}
+    </nav>
+    <footer>Stopp ved skarp eller økende smerte.</footer>
+  </div>`;
+}
+
+function route(){
+  const parts = location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
+  const s = SECTIONS.find(x => x.id === parts[0]);
+  const n = parseInt(parts[1],10);
+  if (s && n >= 1 && n <= s.exercises.length) app.innerHTML = exercise(s, n);
+  else if (s) app.innerHTML = section(s);
+  else app.innerHTML = home();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
