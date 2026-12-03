@@ -14,6 +14,7 @@
   --board:#13233F; --body:#E3E7EC; --body-line:#B9C2CD; --muscle:#D8433A;
   --tint-ball:#F3F8C9; --tint-court:#E3ECF7; --tint-grass:#E2F0E6;
   --fig:#FFFFFF; --band:#E8762B; --arrow:#1F4E8C;
+  --clay:#B4532A; --tint-clay:#F6E4DA;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
@@ -24,7 +25,7 @@
     --court:#2C61AA; --ball:#D6E636; --grass:#3C8C58;
     --board:#1F2F52; --body:#2A3858; --body-line:#3E4F73; --muscle:#EF5A50;
     --tint-ball:#2C321A; --tint-court:#1B2C4A; --tint-grass:#1A3326;
-    --fig:#2A3858; --band:#F08A3E; --arrow:#8FB4E8;
+    --fig:#2A3858; --band:#F08A3E; --arrow:#8FB4E8; --clay:#C4623A; --tint-clay:#3A2219;
   }
 }
 :root[data-theme="dark"]{
@@ -32,7 +33,7 @@
   --court:#2C61AA; --ball:#D6E636; --grass:#3C8C58;
   --board:#1F2F52; --body:#2A3858; --body-line:#3E4F73; --muscle:#EF5A50;
   --tint-ball:#2C321A; --tint-court:#1B2C4A; --tint-grass:#1A3326;
-    --fig:#2A3858; --band:#F08A3E; --arrow:#8FB4E8;
+    --fig:#2A3858; --band:#F08A3E; --arrow:#8FB4E8; --clay:#C4623A; --tint-clay:#3A2219;
 }
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
@@ -90,7 +91,8 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.9rem}
 .info dd{margin:.15rem 0 0;color:var(--muted)}
 .group{font-size:1.5rem;font-weight:600;margin:1.75rem 0 .6rem}
 .xlist{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:.6rem}
-.group + .xlist{margin-top:0}
+.group + .xlist,.gnote + .xlist{margin-top:0}
+.gnote{margin:-.35rem 0 .7rem;color:var(--muted)}
 .xrow{display:grid;grid-template-columns:4.25rem 1fr auto;gap:.9rem;align-items:center;text-decoration:none;
   background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.6rem .75rem .6rem .6rem}
 .xrow .thumb{background:var(--bg);border-radius:6px;height:4.25rem;display:flex;align-items:center;justify-content:center;padding:.2rem}
@@ -494,6 +496,93 @@ const SECTIONS = [
         avoid:['Å tvinge knærne ned i gulvet.'],
         adapt:{kind:SKULDER,text:'Ha armene skrått ned langs siden, ikke rett ut, hvis høyre skulder murrer.'}}
     ]
+  },
+  {
+    id:'skulder', title:'Skulderrehab', when:'3–4 ganger i uka', time:'ca. 15 min',
+    color:'var(--clay)', on:'#FFFFFF', tint:'var(--tint-clay)', mode:'Trener', ordered:true,
+    intro:'Opptrening av høyre skulder i tre faser. Målet er å roe ned den irriterte slimposen og gjøre musklene rundt skulderen sterke nok til å tåle serven igjen. Start med fase 1.',
+    gear:['Strikk','Lette manualer','Benk','Dørkarm'],
+    groupNotes:{
+      'Fase 1':'Rolig start. Uke 1–2. Kan gjøres hver dag.',
+      'Fase 2':'Bygg styrke. Fra uke 3, 3–4 dager i uka. Fortsett med serratus punch fra fase 1.',
+      'Fase 3':'Tilbake til serven. Når fase 2 går uten at skulderen blir verre. Fortsett med fase 2-øvelsene.'
+    },
+    info:[
+      ['Hva funnet betyr','Senene i rotatorcuffen er hele, og selve leddet ser normalt ut. Funnet er litt ekstra væske i slimposen mellom skuldertaket og senene. En slimpose (bursa) er en liten, flat pute som hjelper senene å gli. Er den irritert, gjør det vondt å løfte armen og å serve. Det kalles ofte bursitt.'],
+      ['Hvorfor trening hjelper','Sterkere muskler rundt skulderen holder overarmen bedre på plass i leddet. Da blir det mindre klemming av slimposen. Regn med 8–12 uker før du merker stor forskjell.'],
+      ['Smerte','Litt smerte under øvelsene er greit, opptil 3 på en skala fra 0 til 10, hvis den har gitt seg til neste morgen. Blir skulderen verre fra dag til dag, gå tilbake til forrige fase.'],
+      ['I hverdagen','Unngå tunge løft og mye arbeid med armen over skulderhøyde mens skulderen er irritert. Det klemmer slimposen.'],
+      ['Sammen med styrketreningen','Gjør rehaben på dager uten styrketrening, eller rett etter styrkeøkta.'],
+      ['Fysioterapeut','Opplegget følger vanlige råd for denne typen skulderplager, men erstatter ikke en fysioterapeut. Vis gjerne programmet til en fysioterapeut, som kan justere det etter en undersøkelse.']
+    ],
+    exercises:[
+      {group:'Fase 1', ill:'isoutrot', name:'Statisk utadrotasjon', equip:'Dørkarm eller vegg',
+        why:'Statisk betyr at musklene spenner uten at armen beveger seg. Det gir ofte mindre smerte rett etterpå, og vekker rotatorcuffen uten å irritere slimposen.',
+        dose:[['Hold','30 s'],['Ganger','5'],['Kraft','Halv'],['Pause','30 s']],
+        front:[], back:['rotator','rearDelt'],
+        steps:['Stå med høyre side inntil en dørkarm.','Ha albuen inntil siden, bøyd 90 grader, med tommelen opp.','Legg baksiden av håndleddet mot karmen.','Press utover mot karmen med cirka halv kraft. Armen beveger seg ikke.','Hold i 30 sekunder, og slapp av i 30 sekunder.'],
+        feel:['Det kjennes bak på skulderen.','Skulderen kjennes lik eller bedre etterpå.'],
+        avoid:['Full kraft.','Å holde pusten.'],
+        adapt:{kind:'prog',text:'Øk kraften gradvis mot 70 prosent. Når øvelsen er smertefri i en uke, kan du starte på fase 2.'}},
+      {group:'Fase 1', ill:'isosidehev', name:'Statisk sidehev', equip:'Vegg',
+        why:'Aktiverer supraspinatus, den øverste av rotatorcuff-musklene, og deltamuskelen. Supraspinatus-senen går rett under slimposen, så dette er en skånsom start for den.',
+        dose:[['Hold','30 s'],['Ganger','5'],['Kraft','Halv'],['Pause','30 s']],
+        front:['deltFront'], back:['rotator'],
+        steps:['Stå med høyre side inntil en vegg.','Bøy albuen 90 grader, med underarmen rett frem.','Press utsiden av albuen ut mot veggen med cirka halv kraft.','Hold i 30 sekunder, og slapp av i 30 sekunder.'],
+        feel:['Det kjennes på utsiden og toppen av skulderen.'],
+        avoid:['Å trekke skulderen opp mot øret.','Å lene kroppen bort fra veggen.'],
+        adapt:{kind:'prog',text:'Øk kraften gradvis mot 70 prosent. Gjør øvelsen før serratus punch.'}},
+      {group:'Fase 1', ill:'serratuspunch', name:'Serratus punch liggende', equip:'Lett manual og matte',
+        why:'Styrker sagtannmuskelen, som fører skulderbladet rundt brystkassen. Et skulderblad som beveger seg riktig gir mer plass under skuldertaket når du løfter armen.',
+        dose:[['Sett','3'],['Reps','15'],['Vekt','2–4 kg'],['Pause','45 s']],
+        front:['serratus','chest'], back:[],
+        steps:['Ligg på ryggen med bøyde knær.','Hold manualen rett opp over skulderen med strak arm.','Skyv hånden mot taket, så skulderbladet løfter seg litt fra matta.','Senk rolig tilbake. Armen er strak hele tiden.'],
+        feel:['Bevegelsen er liten, bare noen centimeter.','Det kjennes på siden av brystkassen, under armhulen.'],
+        avoid:['Å bøye albuen.','Å løfte hodet.'],
+        adapt:{kind:'prog',text:'Øk vekten med 1–2 kg når 3 sett med 15 repetisjoner føles lett.'}},
+
+      {group:'Fase 2', ill:'sideutrot', name:'Sideliggende utadrotasjon', equip:'Manual og håndkle',
+        why:'Styrker de bakre musklene i rotatorcuffen. De holder overarmsbeinet nede i leddet, så slimposen får bedre plass. Den langsomme senkingen gjør senene mer robuste.',
+        dose:[['Sett','3'],['Reps','15'],['Vekt','1–3 kg'],['Ned','3 s']],
+        front:[], back:['rotator','rearDelt'],
+        steps:['Ligg på venstre side med et sammenrullet håndkle mellom høyre albue og kroppen.','Hold albuen inntil siden, bøyd 90 grader, med manualen foran magen.','Løft manualen opp ved å rotere i skulderen. Albuen ligger i ro.','Senk rolig på 3 sekunder.'],
+        feel:['Det brenner bak i skulderen mot slutten av settet.','Albuen ligger på håndkleet hele tiden.'],
+        avoid:['Å rulle overkroppen bakover for å få opp vekten.','Å stresse senkingen.'],
+        adapt:{kind:'prog',text:'Start med 1 kg. Øk med ett kilo når 3 sett med 15 repetisjoner går uten økt smerte.'}},
+      {group:'Fase 2', ill:'scaption', name:'Sidehev skrått frem', equip:'2 lette manualer',
+        why:'Trener supraspinatus i vinkelen der den jobber best. Med tommelen opp blir det mer plass under skuldertaket.',
+        dose:[['Sett','3'],['Reps','15'],['Vekt','1–3 kg'],['Ned','3 s']],
+        front:['deltFront'], back:['rotator','traps'],
+        steps:['Stå med en manual i hver hånd og tommelen pekende frem.','Løft armene skrått frem, cirka en tredjedel av veien mellom rett frem og rett ut til siden.','Stopp i skulderhøyde.','Senk rolig på 3 sekunder.'],
+        feel:['Det kjennes på toppen av skulderen.','Skuldrene holder seg nede, bort fra ørene.'],
+        avoid:['Å løfte over skulderhøyde.','Å svinge med kroppen.'],
+        adapt:{kind:'prog',text:'Start uten vekt hvis 1 kg gjør vondt. Stikker det på vei opp, stopp litt under skulderhøyde.'}},
+      {group:'Fase 2', ill:'proneT', name:'Mageliggende T', equip:'Benk og lette manualer',
+        why:'Styrker musklene mellom skulderbladene og bak på skulderen. De holder skulderbladet bakover, så skulderen ikke glir frem og klemmer slimposen.',
+        dose:[['Sett','3'],['Reps','12'],['Vekt','0–2 kg'],['Pause','45 s']],
+        front:[], back:['rearDelt','traps','rotator'],
+        steps:['Ligg på magen på benken med armene hengende rett ned.','Før skulderbladene bakover mot hverandre.','Løft armene ut til siden til de er vannrette, med tommelen opp. Kroppen danner en T.','Hold ett sekund, og senk rolig.'],
+        feel:['Det kjennes mellom skulderbladene.','Nakken er avslappet.'],
+        avoid:['Å løfte hodet.','Å trekke skuldrene opp mot ørene.'],
+        adapt:{kind:'prog',text:'Start uten vekt. Øk til 1 kg og så 2 kg når 3 sett med 12 repetisjoner går lett.'}},
+
+      {group:'Fase 3', ill:'utrot90', name:'Utadrotasjon i skulderhøyde', equip:'Lett strikk',
+        why:'I serven roterer overarmen utover mens albuen er i skulderhøyde. Øvelsen trener rotatorcuffen i nettopp den stillingen.',
+        dose:[['Sett','3'],['Reps','12'],['Strikk','Lett'],['Ned','3 s']],
+        front:[], back:['rotator','rearDelt'],
+        steps:['Fest strikken foran deg i brysthøyde.','Løft overarmen ut til siden til albuen er i skulderhøyde, bøyd 90 grader. Underarmen peker frem.','Roter underarmen opp til den peker mot taket.','Senk rolig på 3 sekunder.'],
+        feel:['Det kjennes bak på skulderen.','Albuen holder samme høyde hele tiden.'],
+        avoid:['At albuen kommer over skulderhøyde.','Å svaie i ryggen.'],
+        adapt:{kind:'prog',text:'Gjør bevegelsen kortere hvis det stikker i toppen. Senk albuen litt under skulderhøyde om nødvendig.'}},
+      {group:'Fase 3', ill:'serve', name:'Gradvis tilbake til serven', equip:'Racket og baller',
+        why:'Skulderen trenger tid på å venne seg til full serve igjen. En jevn økning gir den tid til å tilpasse seg uten at slimposen blir irritert på nytt.',
+        dose:[['Start','10 server'],['Fart','Halv'],['Øk','+5 per økt']],
+        front:['deltFront','obliques'], back:['rotator','glutes'],
+        steps:['Etter vanlig oppvarming: 10 rolige skyggeserver uten ball.','Neste økt: 10 server i halv fart. Bruk flat eller slice-serve, ikke kick.','Øk med 5 server per økt så lenge skulderen ikke er verre neste morgen.','Når 40 server i trekvart fart går fint, øker du farten gradvis mot full fart.'],
+        feel:['Skulderen er ikke verre neste morgen.','Kraften kommer fra beina og rotasjonen i kroppen, ikke fra armen.'],
+        avoid:['Full fart på førsteserven for tidlig.','Kick-serve i starten. Den belaster skulderen mer.','Mange server på slutten av en lang økt når du er sliten.'],
+        adapt:{kind:'prog',text:'Blir skulderen verre, gå tilbake til forrige antall server i en uke før du prøver å øke igjen.'}}
+    ]
   }
 ];
 
@@ -603,7 +692,7 @@ const ILL = {
 };
 function side(p, extra){
   const f = p.face || 1;
-  const top = Math.min(0, p.head[1]-12);
+  const top = p.top !== undefined ? p.top : Math.min(0, p.head[1]-12);
   const toe = i => (p.toe && p.toe[i]) || [p.ft[i][0]+f*8, p.ft[i][1]];
   const leg = (i,fill) => limb([p.hip,p.kn[i],p.ft[i]],10,fill) + limb([p.ft[i],toe(i)],6,fill);
   const arm = (i,fill) => limb([p.sh,p.el[i],p.ha[i]],7.5,fill);
@@ -846,6 +935,54 @@ Object.assign(ILL, {
              hip:[[52,78],[70,78]], kn:[[82,96],[90,88]], ft:[[60,114],[68,110]]}, PIL+arrow('M76 112 Q94 112 100 98')), 'Knærne til siden']
   ]
 });
+const dbv = (x,y) => `<g><rect x="${x-1.5}" y="${y-6}" width="3" height="12" fill="var(--ink)"/><rect x="${x-5}" y="${y-8}" width="10" height="4" rx="1" fill="var(--ink)"/><rect x="${x-5}" y="${y+4}" width="10" height="4" rx="1" fill="var(--ink)"/></g>`;
+const lbl = (x,y,t) => `<text x="${x}" y="${y}" font-size="12" font-weight="700" fill="var(--arrow)" text-anchor="middle">${t}</text>`;
+const ball = (x,y) => `<circle cx="${x}" cy="${y}" r="3.5" fill="var(--ball)" stroke="var(--ink)" stroke-width="1.4"/>`;
+const LIE = {head:[12,134], sh:[26,138], hip:[64,138], kn:[[84,116],[84,116]], ft:[[100,141],[100,141]]};
+
+Object.assign(ILL, {
+  isoutrot:[
+    [figure({...STAND, under:post(22), el:[[44,57],[76,57]], ha:[[26,60],[78,80]]}), 'Håndleddet mot karmen'],
+    [figure({...STAND, under:post(22), el:[[44,57],[76,57]], ha:[[26,60],[78,80]]}, PIL+arrow('M40 72 H30')+lbl(98,24,'30 s')), 'Press ut og hold']
+  ],
+  isosidehev:[
+    [figure({...STAND, under:post(36), el:[[42,57],[76,57]], ha:[[52,66],[78,80]]}), 'Albuen mot veggen'],
+    [figure({...STAND, under:post(36), el:[[42,57],[76,57]], ha:[[52,66],[78,80]]}, PIL+arrow('M52 48 H42')+lbl(98,24,'30 s')), 'Press ut og hold']
+  ],
+  serratuspunch:[
+    [side({...LIE, under:mat(4,116), el:[[26,118],[26,118]], ha:[[26,98],[26,98]]}, db(26,96)), 'Armen rett opp'],
+    [side({...LIE, under:mat(4,116), el:[[27,112],[27,112]], ha:[[28,90],[28,90]]}, db(28,88)+PIL+arrow('M42 104 V88')), 'Skyv mot taket']
+  ],
+  sideutrot:[
+    [side({under:mat(4,116)+'<rect x="40" y="117" width="10" height="6" rx="3" fill="var(--band)"/>', head:[14,124], sh:[28,128], hip:[66,130],
+           el:[[16,138],[46,118]], ha:[[8,126],[60,132]], kn:[[86,122],[86,124]], ft:[[104,138],[104,140]]}, db(60,132)), 'Manualen foran magen'],
+    [side({under:mat(4,116)+'<rect x="40" y="117" width="10" height="6" rx="3" fill="var(--band)"/>', head:[14,124], sh:[28,128], hip:[66,130],
+           el:[[16,138],[46,118]], ha:[[8,126],[52,96]], kn:[[86,122],[86,124]], ft:[[104,138],[104,140]]}, db(52,94)+PIL+arrow('M70 126 Q72 104 62 94')), 'Roter opp, senk rolig']
+  ],
+  scaption:[
+    [figure({...STAND, el:[[43,56],[77,56]], ha:[[42,80],[78,80]]}, dbv(42,80)+dbv(78,80)), 'Tommel frem'],
+    [figure({...STAND, el:[[29,35],[91,35]], ha:[[13,38],[107,38]]}, dbv(13,38)+dbv(107,38)+PIL+arrow('M32 84 Q16 72 14 52')+arrow('M88 84 Q104 72 106 52')), 'Til skulderhøyde']
+  ],
+  proneT:[
+    [figure({noGround:true, under:'<rect x="44" y="30" width="32" height="112" rx="4" fill="var(--body)" stroke="var(--body-line)" stroke-width="1.5"/>',
+             head:[60,20], sh:[[46,36],[74,36]], el:[[42,40],[78,40]], ha:[[40,43],[80,43]],
+             hip:[[51,82],[69,82]], kn:[[51,112],[69,112]], ft:[[52,140],[68,140]]}, dbv(40,44)+dbv(80,44)), 'Ovenfra: armene henger'],
+    [figure({noGround:true, under:'<rect x="44" y="30" width="32" height="112" rx="4" fill="var(--body)" stroke="var(--body-line)" stroke-width="1.5"/>',
+             head:[60,20], sh:[[46,36],[74,36]], el:[[28,37],[92,37]], ha:[[12,38],[108,38]],
+             hip:[[51,82],[69,82]], kn:[[51,112],[69,112]], ft:[[52,140],[68,140]]}, dbv(12,38)+dbv(108,38)+PIL+arrow('M36 54 H18')+arrow('M84 54 H102')), 'Løft ut til en T']
+  ],
+  utrot90:[
+    [figure({...STAND, el:[[24,34],[76,57]], ha:[[22,46],[78,80]]}, band([22,46],[6,96],0)), 'Albuen i skulderhøyde'],
+    [figure({...STAND, el:[[24,34],[76,57]], ha:[[24,10],[78,80]]}, band([24,10],[6,96],0)+PIL+arrow('M34 44 Q40 26 32 14')), 'Roter opp, senk rolig']
+  ],
+  serve:[
+    [side({top:-20, head:[58,22], sh:[56,38], hip:[54,82], el:[[66,24],[42,34]], ha:[[72,8],[40,18]],
+           kn:[[64,110],[50,112]], ft:[[60,141],[42,141]]}, racket([40,18],115)+ball(74,-8)), 'Trofeposisjon'],
+    [side({top:-20, head:[64,16], sh:[62,32], hip:[58,78], el:[[58,52],[68,14]], ha:[[56,70],[72,-4]],
+           kn:[[62,108],[54,110]], ft:[[60,138],[50,141]]}, racket([72,-4],-70)+ball(80,-16)), 'Treff i halv fart']
+  ]
+});
+
 
 
 
@@ -861,7 +998,7 @@ const I = {
   care:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v5.5M12 16.5v.5"/></svg>',
   person:'<svg viewBox="0 0 40 80" fill="currentColor" aria-hidden="true"><circle cx="20" cy="8" r="7"/><rect x="11" y="17" width="18" height="30" rx="7"/><rect x="12" y="44" width="7" height="34" rx="3.5"/><rect x="21" y="44" width="7" height="34" rx="3.5"/></svg>'
 };
-const ADAPT_TITLE = {skulder:'Med vond skulder', hofte:'For hoftene'};
+const ADAPT_TITLE = {skulder:'Med vond skulder', hofte:'For hoftene', prog:'Neste steg'};
 
 /* ======================================================
    VISNINGER
@@ -901,7 +1038,7 @@ function home(){
     </ul>
     <section class="note">
       <h2>Tilpasset deg</h2>
-      <p>Øvelsene tar hensyn til <strong>vond høyre skulder</strong> som forverres av serven, og <strong>ømme hofter</strong> etter mye spill. Der det gjelder, står det hvordan du justerer øvelsen.</p>
+      <p>Øvelsene tar hensyn til <strong>vond høyre skulder</strong> som forverres av serven, og <strong>ømme hofter</strong> etter mye spill. Der det gjelder, står det hvordan du justerer øvelsen. Under Skulderrehab ligger et eget opptreningsprogram for skulderen.</p>
     </section>
     <footer>Stopp ved skarp eller økende smerte. Vedvarende skuldersmerter bør sjekkes av fysioterapeut eller lege.</footer>
   </div>`;
@@ -914,18 +1051,18 @@ function section(s){
   s.exercises.forEach((x,i) => {
     if (x.group && x.group !== lastGroup){
       if (open) html += `</${tag}>`;
-      html += `<h2 class="group">${x.group}</h2><${tag} class="xlist">`;
+      html += `<h2 class="group">${x.group}</h2>${s.groupNotes && s.groupNotes[x.group] ? `<p class="gnote">${s.groupNotes[x.group]}</p>` : ''}<${tag} class="xlist">`;
       lastGroup = x.group; open = true; k = 0;
     }
     if (!open){ html += `<${tag} class="xlist">`; open = true; }
     k++;
     const view = (x.back.length > x.front.length) ? 'back' : 'front';
-    const short = x.dose.slice(0,2).map(d => `${d[0].toLowerCase()} ${d[1]}`).join(', ');
+    const short = x.dose.slice(0,2).map(d => `${d[0].toLowerCase()} ${/^[A-ZÆØÅ][a-zæøå]+$/.test(d[1]) ? d[1].toLowerCase() : d[1]}`).join(', ');
     html += `<li><a class="xrow" href="#/${s.id}/${i+1}">
       <span class="thumb">${bodySVG(view, view==='back'?x.back:x.front, 'Muskler')}</span>
       <span><h3>${s.ordered?`<span class="num">${k}</span>`:''}${esc(x.name)}</h3>
         <p>${esc(x.equip)}. ${x.min ? 'Ca. '+String(x.min).replace('.',',')+' min' : esc(short.charAt(0).toUpperCase()+short.slice(1))}.</p>
-        ${x.adapt?`<span class="flag">${ADAPT_TITLE[x.adapt.kind]}</span>`:''}</span>
+        ${x.adapt && x.adapt.kind!=='prog'?`<span class="flag">${ADAPT_TITLE[x.adapt.kind]}</span>`:''}</span>
       <span class="chev">${I.right}</span></a></li>`;
   });
   html += `</${tag}>`;
